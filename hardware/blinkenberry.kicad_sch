@@ -2133,6 +2133,432 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "PCM_JLCPCB-Power:DC-DC, Buck, 3.5-28VIN, 3A, 0.8+VOUT"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS54331DR"
+				(at 0.254 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "PCM_JLCPCB:SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+				(at 0 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1808272040_Texas-Instruments-TPS54331DR_C9865.pdf"
+				(at -2.286 0.127 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Description" "Step-down type Adjustable 800mV~25V 3A 3.5V~28V SOIC-8 DC-DC Converters ROHS"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "LCSC" "C9865"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Stock" "173408"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Price" "0.220USD"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Process" "SMT"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Minimum Qty" "1"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Attrition Qty" "0"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Class" "Preferred Component"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Category" "Power Management ICs,DC-DC Converters"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Part" "TPS54331DR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Number Of Outputs" "1"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Output Current (Max)" "3A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Output Voltage" "0.8V~25V"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Topology" "Step-down"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Synchronous Rectification" "No"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Switching Frequency" "570kHz"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Input Voltage" "3.5V~28V"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Output Type" "Adjustable"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Operating Temperature" "-40°C~+150°C@(TJ)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Function" "Step-down type"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Switch Tube (Built-In/External)" "Built-in"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Quiescent Current (Iq)" "1mA"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Output Current" "3A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "C9865"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DC-DC, Buck, 3.5-28VIN, 3A, 0.8+VOUT_0_1"
+				(rectangle
+					(start -10.16 7.62)
+					(end 10.16 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "DC-DC, Buck, 3.5-28VIN, 3A, 0.8+VOUT_1_1"
+				(pin power_in line
+					(at -12.7 5.08 0)
+					(length 2.56)
+					(name "VIN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -12.7 2.54 0)
+					(length 2.56)
+					(name "EN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -12.7 0 0)
+					(length 2.56)
+					(name "SS"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -12.7 -2.54 0)
+					(length 2.56)
+					(name "COMP"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 5.08 180)
+					(length 2.56)
+					(name "PH"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 2.54 180)
+					(length 2.56)
+					(name "BOOT"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 0 180)
+					(length 2.56)
+					(name "VSENSE"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 -2.54 180)
+					(length 2.56)
+					(name "GND"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Transistor_FET:Q_PMOS_GSD"
 			(pin_names
 				(offset 0)
@@ -3442,6 +3868,18 @@
 		(uuid "d2f3d224-c664-4222-ade3-56e002a87289")
 	)
 	(junction
+		(at 213.36 20.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2012c568-ab50-4f7b-8fc8-f7bce39a2b2b")
+	)
+	(junction
+		(at 215.9 33.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25eb0cd0-4201-40b2-9833-19dcb5459770")
+	)
+	(junction
 		(at 113.03 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3458,6 +3896,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "43df2a88-1e87-4209-80c3-e83398da48e2")
+	)
+	(junction
+		(at 210.82 33.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4751c369-c726-4308-9f57-dbb74ebc0bd0")
 	)
 	(junction
 		(at 59.69 58.42)
@@ -3520,6 +3964,12 @@
 		(uuid "c6253cd1-7159-4d7c-af18-6fd0fd5a2971")
 	)
 	(junction
+		(at 251.46 44.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dcfa98c3-2322-4a06-b4ad-716694583251")
+	)
+	(junction
 		(at 60.96 153.67)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3542,6 +3992,10 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fb9fc95a-718b-4bab-9bab-348d1feab685")
+	)
+	(no_connect
+		(at 224.79 35.56)
+		(uuid "032dc901-dc61-4ed8-97a6-45f82b3d4f45")
 	)
 	(no_connect
 		(at 97.79 76.2)
@@ -3582,6 +4036,15 @@
 	(no_connect
 		(at 128.27 60.96)
 		(uuid "f7030d9d-7a10-48f8-8f30-0b79b4df1a65")
+	)
+	(bus_entry
+		(at 167.64 69.85)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8202e704-3bcd-48aa-a2e9-8054592f7b78")
 	)
 	(wire
 		(pts
@@ -3645,7 +4108,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 69.85) (xy 175.26 69.85)
+			(xy 166.37 69.85) (xy 167.64 69.85)
 		)
 		(stroke
 			(width 0)
@@ -3735,6 +4198,16 @@
 	)
 	(wire
 		(pts
+			(xy 167.64 69.85) (xy 175.26 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b761871-bada-41a2-91e7-98a03be4047d")
+	)
+	(wire
+		(pts
 			(xy 99.06 36.83) (xy 99.06 38.1)
 		)
 		(stroke
@@ -3762,6 +4235,36 @@
 			(type default)
 		)
 		(uuid "30f4e279-86a1-4fbc-9b96-171ec8e53e79")
+	)
+	(wire
+		(pts
+			(xy 251.46 44.45) (xy 218.44 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3302adef-f6e2-4896-845e-f00a5a1a0666")
+	)
+	(wire
+		(pts
+			(xy 210.82 20.32) (xy 210.82 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "336a0ba6-7b0a-4313-8adc-21921e453aff")
+	)
+	(wire
+		(pts
+			(xy 250.19 40.64) (xy 251.46 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "337b0617-f0ac-47c0-9723-7a99bed98f83")
 	)
 	(wire
 		(pts
@@ -3825,6 +4328,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 31.75) (xy 215.9 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f214ab0-3f39-4ee1-a849-fb75012b2486")
+	)
+	(wire
+		(pts
 			(xy 115.57 125.73) (xy 115.57 130.81)
 		)
 		(stroke
@@ -3865,6 +4378,16 @@
 	)
 	(wire
 		(pts
+			(xy 218.44 38.1) (xy 224.79 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43da81da-1cda-4bf0-8073-986e77ffbe93")
+	)
+	(wire
+		(pts
 			(xy 60.96 153.67) (xy 64.77 153.67)
 		)
 		(stroke
@@ -3882,6 +4405,16 @@
 			(type default)
 		)
 		(uuid "4a122ff5-73d3-484c-8746-b171e000c989")
+	)
+	(wire
+		(pts
+			(xy 250.19 35.56) (xy 252.73 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ad792c5-1672-473c-a1b4-e6d0de3454bf")
 	)
 	(wire
 		(pts
@@ -3955,6 +4488,16 @@
 	)
 	(wire
 		(pts
+			(xy 218.44 44.45) (xy 218.44 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "586569d0-f550-47eb-b2ae-a7ee108c5129")
+	)
+	(wire
+		(pts
 			(xy 95.25 71.12) (xy 97.79 71.12)
 		)
 		(stroke
@@ -4002,6 +4545,16 @@
 			(type default)
 		)
 		(uuid "6621348a-d2c1-4a8f-8926-f95d04ecdfe2")
+	)
+	(wire
+		(pts
+			(xy 210.82 33.02) (xy 200.66 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67391708-f7b9-4045-b3bc-01bf1556622d")
 	)
 	(wire
 		(pts
@@ -4055,6 +4608,16 @@
 	)
 	(wire
 		(pts
+			(xy 262.89 33.02) (xy 250.19 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74d90b6e-1e28-4453-887e-b256bea27487")
+	)
+	(wire
+		(pts
 			(xy 175.26 55.88) (xy 175.26 59.69)
 		)
 		(stroke
@@ -4105,6 +4668,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 33.02) (xy 215.9 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7caa625f-d2ef-4877-857f-75028f3eb620")
+	)
+	(wire
+		(pts
 			(xy 96.52 81.28) (xy 97.79 81.28)
 		)
 		(stroke
@@ -4142,6 +4715,16 @@
 			(type default)
 		)
 		(uuid "8599ced5-23f6-43e5-8981-36580058b0ce")
+	)
+	(wire
+		(pts
+			(xy 215.9 20.32) (xy 213.36 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86f326a4-ec01-4d2e-b472-c2b8c2c28004")
 	)
 	(wire
 		(pts
@@ -4265,6 +4848,16 @@
 	)
 	(wire
 		(pts
+			(xy 262.89 35.56) (xy 262.89 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95783592-0def-4eb5-a286-c0ad8c99ae7a")
+	)
+	(wire
+		(pts
 			(xy 82.55 38.1) (xy 93.98 38.1)
 		)
 		(stroke
@@ -4282,6 +4875,16 @@
 			(type default)
 		)
 		(uuid "99a75cee-7450-409f-9bd0-7c9561fadf90")
+	)
+	(wire
+		(pts
+			(xy 213.36 21.59) (xy 213.36 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a128fc8-6f39-4ee3-bdd1-d6fcba31bfed")
 	)
 	(wire
 		(pts
@@ -4332,6 +4935,36 @@
 			(type default)
 		)
 		(uuid "ac58b0f4-4986-4909-97e0-c039b2a96c93")
+	)
+	(wire
+		(pts
+			(xy 200.66 33.02) (xy 200.66 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "affbf265-cf9a-4e9e-8f7d-8153952a3b72")
+	)
+	(wire
+		(pts
+			(xy 210.82 31.75) (xy 210.82 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4d7391e-f360-4c99-a122-9a352db85377")
+	)
+	(wire
+		(pts
+			(xy 251.46 40.64) (xy 251.46 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6b40e21-b433-42c5-811b-729a906f75d7")
 	)
 	(wire
 		(pts
@@ -4392,6 +5025,16 @@
 			(type default)
 		)
 		(uuid "c7eda684-13d6-4a10-b3b0-5bd8fd40db50")
+	)
+	(wire
+		(pts
+			(xy 257.81 35.56) (xy 262.89 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9d3d265-37b1-4a6f-85b0-6037a7792b3d")
 	)
 	(wire
 		(pts
@@ -4475,6 +5118,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 20.32) (xy 215.9 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db04a700-2418-45ca-b8ea-56287f11856e")
+	)
+	(wire
+		(pts
 			(xy 54.61 132.08) (xy 54.61 133.35)
 		)
 		(stroke
@@ -4505,6 +5158,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 33.02) (xy 210.82 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd5c54c0-0d4a-4fc1-8bf8-4e54a44d4687")
+	)
+	(wire
+		(pts
 			(xy 59.69 58.42) (xy 62.23 58.42)
 		)
 		(stroke
@@ -4522,6 +5185,16 @@
 			(type default)
 		)
 		(uuid "e10ff223-a84e-4d61-8c05-ada74add3cf1")
+	)
+	(wire
+		(pts
+			(xy 210.82 20.32) (xy 213.36 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1a53bcb-2f21-494d-9a1d-75a0351c37be")
 	)
 	(wire
 		(pts
@@ -4582,6 +5255,16 @@
 			(type default)
 		)
 		(uuid "f6fb21ee-d3d8-4186-be38-cad20adb01f4")
+	)
+	(wire
+		(pts
+			(xy 251.46 44.45) (xy 251.46 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8aaddca-4e57-4130-b2ce-3d66670c9746")
 	)
 	(label "CC1"
 		(at 97.79 53.34 180)
@@ -4979,6 +5662,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 218.44 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "12b5ecbd-fa43-43de-9e62-919af8f88606")
+		(property "Reference" "C11"
+			(at 213.106 41.148 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10 n"
+			(at 212.344 38.354 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.44 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 218.44 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5aa65469-6a21-4dcf-9182-66c2c5c76598")
+		)
+		(pin "2"
+			(uuid "b3f4a445-3eb5-42b3-820a-22f380f873d6")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 54.61 128.27 0)
 		(unit 1)
@@ -5180,6 +5932,72 @@
 			(project ""
 				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
 					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2b2107a0-f8aa-4812-99ef-28f93a706036")
+		(property "Reference" "#PWR025"
+			(at 251.46 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6a409b4a-a43d-4368-98ee-cc3b03cf5289")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -6382,6 +7200,141 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 255.27 35.56 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8588eb06-f2c4-48fc-bc49-3b3d2e5d872d")
+		(property "Reference" "C8"
+			(at 254 34.29 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 261.366 34.29 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 255.27 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 255.27 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 255.27 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "eb80f365-13fa-4bcf-a2bd-6175ce2799bd")
+		)
+		(pin "2"
+			(uuid "77caff03-b285-403c-ba83-efcad90eee0d")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VPWR")
+		(at 200.66 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8ca33586-82a7-4c03-934b-114b06e4bb27")
+		(property "Reference" "#PWR021"
+			(at 200.66 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VPWR"
+			(at 200.66 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VPWR\""
+			(at 200.66 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6b70181e-4259-43ef-8d0e-6eec09f6f43b")
+		)
+		(instances
+			(project ""
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBAT")
 		(at 54.61 123.19 0)
 		(unit 1)
@@ -6574,6 +7527,75 @@
 			(project "blinkenberry"
 				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 210.82 29.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9c3380b1-8366-4764-87c7-1db862928579")
+		(property "Reference" "C9"
+			(at 205.486 29.718 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100 n"
+			(at 203.708 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 210.82 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 210.82 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "31b689a3-e1c2-4d96-b6ab-96cad054ee65")
+		)
+		(pin "2"
+			(uuid "e28df31d-9dbe-43a4-a0fb-253ab9e7ab08")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -7381,6 +8403,301 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_JLCPCB-Power:DC-DC, Buck, 3.5-28VIN, 3A, 0.8+VOUT")
+		(at 237.49 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cc165d25-9c9b-4040-96d0-a70abe9aff0c")
+		(property "Reference" "U3"
+			(at 237.49 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TPS54331DR"
+			(at 237.49 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+			(at 237.49 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1808272040_Texas-Instruments-TPS54331DR_C9865.pdf"
+			(at 235.204 37.973 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Step-down type Adjustable 800mV~25V 3A 3.5V~28V SOIC-8 DC-DC Converters ROHS"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C9865"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "173408"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.220USD"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "1"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "0"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Preferred Component"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Power Management ICs,DC-DC Converters"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "TPS54331DR"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Number Of Outputs" "1"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Output Current (Max)" "3A"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Output Voltage" "0.8V~25V"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Topology" "Step-down"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Synchronous Rectification" "No"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Switching Frequency" "570kHz"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Input Voltage" "3.5V~28V"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Output Type" "Adjustable"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature" "-40°C~+150°C@(TJ)"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Function" "Step-down type"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Switch Tube (Built-In/External)" "Built-in"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Quiescent Current (Iq)" "1mA"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Output Current" "3A"
+			(at 237.49 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "7"
+			(uuid "b99bd464-2224-4a41-b638-5df89a6f3d24")
+		)
+		(pin "5"
+			(uuid "bea2310c-974e-41ee-b0f7-b47360efccd2")
+		)
+		(pin "1"
+			(uuid "baf4460d-e796-4308-8ed0-87bad8a137bf")
+		)
+		(pin "6"
+			(uuid "c56ed417-5384-470c-9069-690c43f2b325")
+		)
+		(pin "8"
+			(uuid "5869e1f5-3f38-4016-b3cc-5fed6dfc172e")
+		)
+		(pin "4"
+			(uuid "fd01e213-dad4-4dd0-a7e4-e18a4dd1219c")
+		)
+		(pin "2"
+			(uuid "f40c796b-2cc5-426c-b7c6-b221cba295bb")
+		)
+		(pin "3"
+			(uuid "4d79c732-2dbf-41d7-be82-7d2e83df8375")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 93.98 34.29 0)
 		(unit 1)
@@ -8016,6 +9333,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 215.9 29.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f2abf26b-4c83-478b-9d4b-f158704a54a6")
+		(property "Reference" "C10"
+			(at 218.186 30.226 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10 micro"
+			(at 217.424 27.178 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 215.9 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 215.9 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d2e2efc3-6244-47c6-a900-455e6a67a412")
+		)
+		(pin "2"
+			(uuid "8b51ae21-82ac-4485-80bc-5621b7dff884")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VPWR")
 		(at 43.18 149.86 0)
 		(unit 1)
@@ -8076,6 +9462,72 @@
 			(project ""
 				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
 					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 213.36 21.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f9a280b7-ae4a-4031-b0d4-745759d65890")
+		(property "Reference" "#PWR022"
+			(at 213.36 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 213.36 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e700c266-5f4e-45c8-a1f4-4c2400519624")
+		)
+		(instances
+			(project "blinkenberry"
+				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c"
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
