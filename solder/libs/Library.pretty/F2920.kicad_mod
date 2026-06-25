@@ -1,0 +1,243 @@
+(footprint "F2920"
+	(version 20241229)
+	(generator "easyeda2kicad-ts")
+	(layer "F.Cu")
+	(attr through_hole)
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "9a94adc0-c701-4119-8e83-9feaf862336b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "F2920"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "88cc569c-2932-4c1f-87c6-d1ffc026f85c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "620ecc52-34dc-4a70-8659-d6e41319d3c0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "932337a1-1287-457b-8a5f-860525aa1230")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part" "C3762403"
+		(at 0 6 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d8580a1d-6104-427b-9778-7aeae01447a9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Part Name" "0ZCF0200FF2C"
+		(at 0 8 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0ea7e66a-d518-42f8-9e40-71d1e307dce2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "belfuse"
+		(at 0 10 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "82c180eb-4dc5-4dda-93ed-4e6cbcc3b3db")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "%R"
+		(at 0 0)
+		(layer "F.Fab")
+		(uuid "2361cf31-c2a9-4384-9f07-fbbcf558e4ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -4.3 -2.9)
+		(end -2.3 -2.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c5a86b13-0929-48e9-82fa-b89f1e8428a9")
+	)
+	(fp_line
+		(start -4.6 -2.5)
+		(end -4.6 2.5)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a9e19c1f-11ff-482e-bfca-904300c29d03")
+	)
+	(fp_line
+		(start -4.3 2.9)
+		(end -2.3 2.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b4a2d8bb-e8ab-434a-a6f2-ea7352c3ba7c")
+	)
+	(fp_line
+		(start 2.3 -2.9)
+		(end 4.3 -2.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "00b1dde8-ac3f-4694-a709-14ef14f75ed0")
+	)
+	(fp_line
+		(start 4.6 -2.5)
+		(end 4.6 2.5)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "68f7067d-5a80-4674-9af4-a126d18ccafd")
+	)
+	(fp_line
+		(start 2.3 2.9)
+		(end 4.3 2.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "32c97221-8740-435e-a76f-0e8fed680813")
+	)
+	(fp_line
+		(start -5 -3.3)
+		(end 5 -3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ff881018-8afd-4554-b6cf-2c33919bbc47")
+	)
+	(fp_line
+		(start 5 -3.3)
+		(end 5 3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "92965e80-5037-46d1-8277-72217f64fda6")
+	)
+	(fp_line
+		(start 5 3.3)
+		(end -5 3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5e021d43-ff82-491a-9647-c2b1cad735c6")
+	)
+	(fp_line
+		(start -5 -3.3)
+		(end -5 3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "477428a1-c263-438a-ba5e-3e765e3ceb46")
+	)
+	(pad "1" smd rect
+		(at -3.3 0 0)
+		(size 2 5.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "62d4fbfa-9d1e-4dea-86ba-73f48f768881")
+	)
+	(pad "2" smd rect
+		(at 3.3 0 0)
+		(size 2 5.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "3202d7eb-6a42-4bbd-8e6b-1f9ff360217c")
+	)
+	(fp_circle
+		(center -3.7 2.5)
+		(end -3.67 2.5)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "91a93743-547f-4878-b0a5-21733a065d96")
+	)
+	(fp_arc
+		(start 0 -1.52)
+		(mid -0.76 -0.76)
+		(end 0 0)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0e27149b-43c2-4090-9b43-b4b0f0841f43")
+	)
+	(fp_arc
+		(start 0.26 1.52)
+		(mid 0.89 0.63)
+		(end 0 0)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "70ecaead-1790-4fc8-b4e4-ca5da76babf2")
+	)
+)

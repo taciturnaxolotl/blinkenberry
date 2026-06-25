@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "servers": {
+    "wss://sch.up.railway.app/remote-tui": {
+      "projectId": "proj_ab21cb5efb614aed899125ee8acd66b6",
+      "createdAt": "2026-06-24T19:28:54.114Z",
+      "updatedAt": "2026-06-24T19:28:54.114Z"
+    }
+  }
+}

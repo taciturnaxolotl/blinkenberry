@@ -1,0 +1,166 @@
+(footprint "FL_002"
+	(version 20241229)
+	(generator "easyeda2kicad-ts")
+	(layer "F.Cu")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "06e02a94-b110-4a06-8c36-53bb5a7feae2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "FL_002"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "d87faf74-4df6-4ca4-a2a3-33478519089f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1200d32a-c54f-4211-91cd-7969118e9080")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "56d3bef0-73cc-4366-8c0e-af42944b98c6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part" "C99101"
+		(at 0 6 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d5f45866-7473-4f3c-b316-8d2f3f3137bc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Part Name" "XT30U-M"
+		(at 0 8 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "562754a3-faa7-4354-9992-b52f4609c0e8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "AMASS(艾迈斯)"
+		(at 0 10 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "54e4c5da-fe48-4358-9b7e-7b8cb5916091")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "%R"
+		(at 0 0)
+		(layer "F.Fab")
+		(uuid "31358107-42ae-48ae-81ac-6f5a89eeefc0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -1.05 -1.05)
+		(end 1.05 -1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8a1d62f9-aa5c-4446-81ba-3bdec9e3adbd")
+	)
+	(fp_line
+		(start 1.05 -1.05)
+		(end 1.05 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "766ac144-cb2d-476b-ba6b-07c768402899")
+	)
+	(fp_line
+		(start 1.05 1.05)
+		(end -1.05 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "37f204db-8796-4422-9920-8cf02a33ea1c")
+	)
+	(fp_line
+		(start -1.05 -1.05)
+		(end -1.05 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3ca7e8ba-6e2a-4c23-8f1e-73c1b7cae354")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0 0)
+		(size 1.52 1.52)
+		(layers "*.Cu" "*.Mask")
+		(drill 0.9144)
+		(uuid "10133735-90a0-4664-ab4e-5bfa3d53ff08")
+	)
+	(fp_circle
+		(center 0.5 -0.5)
+		(end 0.53 -0.5)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "10a3ba90-49af-43ce-967f-6d0f6da6bee5")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.15 0)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "afbf454d-2a5c-414f-a5a9-ac40ed9368a2")
+	)
+)
