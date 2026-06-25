@@ -6,6 +6,9 @@ from skidl import design_intent, requirement
 @requirement("USB-C PD sink path must keep VBUS_EN_SNK and LTC4414 STAT on separate P-FET gates to prevent backfeed.")
 @requirement("RP2350B must include external QSPI flash, 12MHz crystal, and internal-core-SMPS support components.")
 @requirement("RP2350 must support ESP32-C6 pass-through flashing by wiring USB CDC bridge UART to ESP32-C6 RXD0/TXD0 and GPIO control to EN/IO9 boot strap.")
+@requirement("ESP32-C6 pass-through UART must include optional hardware flow-control wiring using RP2350 UART1 CTS/RTS.")
+@requirement("Onboard sensor fusion must provide 9DoF sensing by pairing LSM6DSOX accel/gyro with an LIS3MDL magnetometer on the LSM6DSOX auxiliary sensor-hub I2C bus and an RP2350 IMU interrupt.")
+@requirement("Qwiic connectors must have protected 3.3V output and SDA/SCL ESD protection for hot-plugged peripherals.")
 @requirement("CAN interface must support CAN-FD with 3.3V logic interface and jumper-selectable termination.")
 def build_circuit():
     # Power rails.
@@ -52,6 +55,8 @@ def build_circuit():
     esp_boot = Net("ESP_BOOT", voltage_domain=3.3)
     esp_uart_tx = Net("ESP_TXD", voltage_domain=3.3)
     esp_uart_rx = Net("ESP_RXD", voltage_domain=3.3)
+    esp_cts = Net("ESP_CTS", voltage_domain=3.3)
+    esp_rts = Net("ESP_RTS", voltage_domain=3.3)
     rs485_ro = Net("RS485_RO", voltage_domain=3.3)
     rs485_di = Net("RS485_DI", voltage_domain=3.3)
     rs485_de = Net("RS485_DE", voltage_domain=3.3)
@@ -62,11 +67,18 @@ def build_circuit():
     canl = Net("CANL")
     rs485_a = Net("RS485_A")
     rs485_b = Net("RS485_B")
+    imu_int = Net("IMU_INT", voltage_domain=3.3)
+    mag_scl = Net("MAG_SCL", voltage_domain=3.3)
+    mag_sda = Net("MAG_SDA", voltage_domain=3.3)
+    mag_drdy = Net("MAG_DRDY", voltage_domain=3.3)
+    mag_drdy_raw = Net("MAG_DRDY_RAW", voltage_domain=3.3)
     user_btn = Net("USER_BTN", voltage_domain=3.3)
+    mode_btn = Net("MODE_BTN", voltage_domain=3.3)
     mcu_run = Net("RUN", voltage_domain=3.3)
     led_can = Net("LED_CAN", voltage_domain=3.3)
     led_user = Net("LED_USER", voltage_domain=3.3)
     batt_adc = Net("BATT_ADC")
+    qwiic_3v3 = Power("QWIIC_3V3", voltage_domain=3.3, current=0.5)
 
     # ------------------------------------------------------------------
     # Input connectors, protection, USB-C PD, and power OR-ing.
@@ -110,9 +122,9 @@ def build_circuit():
     gnd += u2[2]
     u2[5] += NC
 
-    d8 = Part("Device", "D_TVS", ref="D8", value="SMBJ12A", footprint="Diode_SMD:D_SMB")
-    d8.fields["LCSC"] = "C3001973"
-    design_intent(d8, "Dedicated USB-C VBUS TVS for 9V PD input; 12V standoff and 19.9V clamp protect STUSB4500 and USB sink switch without using the USBLC6 5V clamp.", group="USB-C PD", placement="Place at USB-C VBUS pins with short return to connector ground.")
+    d8 = Part("Device", "D_TVS", ref="D8", value="SMBJ11A", footprint="Diode_SMD:D_SMB")
+    d8.fields["LCSC"] = "C5353257"
+    design_intent(d8, "Dedicated USB-C VBUS TVS for 9V PD input; 11V standoff and 18.2V clamp protect STUSB4500/USB sink switch with useful margin below the USB-C connector 20V rating.", group="USB-C PD", placement="Place at USB-C VBUS pins with short return to connector ground.")
     vbus += d8[1]
     gnd += d8[2]
 
@@ -412,15 +424,18 @@ def build_circuit():
     sd_cd += u1[19]
     can_stby += u1[20]
     led_can += u1[21]
-    u1[22] += NC
+    imu_int += u1[22]
     user_btn += u1[23]
     esp_uart_tx += u1[25]
     esp_uart_rx += u1[26]
-    batt_adc += u1[27]
+    esp_rts += u1[27]
+    esp_cts += u1[28]
     usb_dm_mcu += u1[66]
     usb_dp_mcu += u1[67]
     mcu_run += u1[35]
+    mode_btn += u1[36]
     led_user += u1[39]
+    batt_adc += u1[49]
 
     l3 = Part("Device", "L_Small", ref="L3", value="3.3uH", footprint="Inductor_SMD:L_3.2x3.2mm_H1.2mm")
     l3.fields["LCSC"] = "C21868748"
@@ -564,6 +579,15 @@ def build_circuit():
     v3v3 += r22[1]
     user_btn += r22[2], sw3[1]
     gnd += sw3[2]
+    r51 = Part("Device", "R_Small", ref="R51", value="10kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
+    r51.fields["LCSC"] = "NONE"
+    design_intent(r51, "MODE button pull-up for selecting bridge/test/application modes at boot or runtime.", group="User interface", placement="Near MODE switch.")
+    sw4 = Part("Switch", "SW_Push", ref="SW4", value="MODE", footprint="Button_Switch_SMD:SW_SPST_PTS645")
+    sw4.fields["LCSC"] = "NONE"
+    design_intent(sw4, "Second user/mode button for bridge-mode selection and bring-up workflows.", group="User interface", placement="Accessible near USER/BOOT/RESET buttons.")
+    v3v3 += r51[1]
+    mode_btn += r51[2], sw4[1]
+    gnd += sw4[2]
 
     r23 = Part("Device", "R_Small", ref="R23", value="27Ω", footprint="Resistor_SMD:R_0603_1608Metric")
     r23.fields["LCSC"] = "NONE"
@@ -576,13 +600,14 @@ def build_circuit():
     usb_dm_mcu += r24[1]
     usb_dm_conn += r24[2]
 
-    j3 = Part("Connector_Generic", "Conn_01x04", ref="J3", value="SWD", footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+    j3 = Part("Connector_Generic", "Conn_01x05", ref="J3", value="SWD", footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
     j3.fields["LCSC"] = "NONE"
-    design_intent(j3, "SWD debug/program header for RP2350.", group="Debug", placement="Board edge near reset/boot buttons.")
+    design_intent(j3, "SWD debug/program header for RP2350 with RUN reset exposed for external probes.", group="Debug", placement="Board edge near reset/boot buttons; keep first four pins compatible with the earlier 3V3/SWDIO/SWCLK/GND order and add RUN as pin 5.")
     v3v3 += j3[1]
     gnd += j3[4]
     u1[34] += j3[2]
     u1[33] += j3[3]
+    mcu_run += j3[5]
 
     # ------------------------------------------------------------------
     # Wireless coprocessor.
@@ -602,6 +627,8 @@ def build_circuit():
     esp_hs += u8[20]
     esp_uart_tx += u8[30]
     esp_uart_rx += u8[31]
+    esp_rts += u8[5]
+    esp_cts += u8[6]
     u8[4] += NC
     u8[7] += NC
     u8[21] += NC
@@ -609,8 +636,6 @@ def build_circuit():
     u8[33] += NC
     u8[34] += NC
     u8[35] += NC
-    u8[5] += NC
-    u8[6] += NC
     u8[10] += NC
     u8[12] += NC
     u8[13] += NC
@@ -648,6 +673,15 @@ def build_circuit():
     design_intent(r43, "ESP32-C6 IO8 strap pull-up for normal boot.", group="Wireless", placement="Near U8 IO8 pin.")
     v3v3 += r43[1]
     esp_io8 += r43[2], u8[22]
+    r52 = Part("Device", "R_Small", ref="R52", value="100kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
+    r52.fields["LCSC"] = "NONE"
+    design_intent(r52, "Weak idle-high pull-up on ESP32 TXD0 / RP2350 UART1 RX to avoid floating input if ESP32 resets or tri-states.", group="Wireless", placement="Near RP2350/ESP UART bridge pins.")
+    r53 = Part("Device", "R_Small", ref="R53", value="100kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
+    r53.fields["LCSC"] = "NONE"
+    design_intent(r53, "Weak idle-high pull-up on ESP32 RTS / RP2350 UART1 CTS to avoid floating hardware-flow-control input.", group="Wireless", placement="Near RP2350/ESP UART bridge pins.")
+    v3v3 += r52[1], r53[1]
+    esp_uart_rx += r52[2]
+    esp_rts += r53[2]
 
     # ------------------------------------------------------------------
     # CAN-FD controller/transceiver and bus connector.
@@ -793,15 +827,15 @@ def build_circuit():
     # ------------------------------------------------------------------
     u12 = Part("Library", "LSM6DSOXTR", ref="U12")
     u12.fields["LCSC"] = "C481766"
-    design_intent(u12, "6-axis IMU on shared I2C bus, address selected to 0x6A by grounding SA0.", group="Sensors", placement="Near board center away from switching regulators and edge connectors.")
-    gnd += u12[1], u12[6], u12[7], u12[12]
-    v3v3 += u12[5], u12[8]
+    design_intent(u12, "6-axis accel/gyro IMU on primary I2C plus sensor-hub master for LIS3MDL magnetometer; address selected to 0x6A by grounding SA0.", group="Sensors", placement="Near board center away from switching regulators and edge connectors.")
+    gnd += u12[1], u12[6], u12[7]
+    v3v3 += u12[5], u12[8], u12[12]
     i2c_scl += u12[13]
     i2c_sda += u12[14]
-    u12[2] += NC
-    u12[3] += NC
-    u12[4] += NC
-    u12[9] += NC
+    mag_sda += u12[2]
+    mag_scl += u12[3]
+    imu_int += u12[4]
+    mag_drdy += u12[9]
     u12[10] += NC
     u12[11] += NC
     c38 = Part("Device", "C_Small", ref="C38", value="100nF", footprint="Capacitor_SMD:C_0603_1608Metric")
@@ -809,6 +843,44 @@ def build_circuit():
     design_intent(c38, "LSM6DSOX supply decoupling.", group="Sensors", placement="At U12 VDD/VDDIO pins.")
     v3v3 += c38[1]
     gnd += c38[2]
+
+    u13 = Part("Library", "LIS3MDLTR", ref="U13")
+    u13.fields["LCSC"] = "C478483"
+    design_intent(u13, "3-axis magnetometer on LSM6DSOX auxiliary sensor-hub I2C bus, completing onboard 9DoF sensing.", group="Sensors", placement="Place as far as practical from buck inductors, XT-30/VBUS paths, steel screws, and high-current loops; preserve local magnetic keepout.")
+    mag_scl += u13[1]
+    gnd += u13[2], u13[3], u13[12]
+    v3v3 += u13[5], u13[6], u13[10]
+    gnd += u13[9]
+    u13[7] += NC
+    mag_drdy_raw += u13[8]
+    mag_sda += u13[11]
+    c44 = Part("Device", "C_Small", ref="C44", value="100nF", footprint="Capacitor_SMD:C_0603_1608Metric")
+    c44.fields["LCSC"] = "NONE"
+    design_intent(c44, "Mandatory LIS3MDL C1 internal-regulator capacitor.", group="Sensors", placement="Directly at U13 C1 pin.")
+    u13[4] += c44[1]
+    gnd += c44[2]
+    c45 = Part("Device", "C_Small", ref="C45", value="100nF", footprint="Capacitor_SMD:C_0603_1608Metric")
+    c45.fields["LCSC"] = "NONE"
+    design_intent(c45, "LIS3MDL VDD/VDD_IO local high-frequency decoupling.", group="Sensors", placement="At U13 VDD/VDD_IO pins.")
+    c46 = Part("Device", "C_Small", ref="C46", value="1uF", footprint="Capacitor_SMD:C_0603_1608Metric")
+    c46.fields["LCSC"] = "NONE"
+    design_intent(c46, "LIS3MDL local bulk decoupling.", group="Sensors", placement="At U13 VDD pin.")
+    v3v3 += c45[1], c46[1]
+    gnd += c45[2], c46[2]
+    r48 = Part("Device", "R_Small", ref="R48", value="10kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
+    r48.fields["LCSC"] = "NONE"
+    design_intent(r48, "Auxiliary sensor-hub I2C pull-up for magnetometer SCL/SCX.", group="Sensors", placement="Near U12/U13 auxiliary bus.")
+    r49 = Part("Device", "R_Small", ref="R49", value="10kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
+    r49.fields["LCSC"] = "NONE"
+    design_intent(r49, "Auxiliary sensor-hub I2C pull-up for magnetometer SDA/SDX.", group="Sensors", placement="Near U12/U13 auxiliary bus.")
+    v3v3 += r48[1], r49[1]
+    mag_scl += r48[2]
+    mag_sda += r49[2]
+    r50 = Part("Device", "R_Small", ref="R50", value="1kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
+    r50.fields["LCSC"] = "NONE"
+    design_intent(r50, "Series isolation between LIS3MDL DRDY and LSM6DSOX INT2/MDRDY to prevent contention before sensor-hub mode is configured.", group="Sensors", placement="Near U12/U13 DRDY route.")
+    mag_drdy_raw += r50[1]
+    mag_drdy += r50[2]
     r33 = Part("Device", "R_Small", ref="R33", value="4.7kΩ", footprint="Resistor_SMD:R_0603_1608Metric")
     r33.fields["LCSC"] = "NONE"
     design_intent(r33, "Shared I2C SDA pull-up for IMU, Qwiic connectors, and optional STUSB4500 configuration access in future revisions.", group="I2C", placement="Near MCU or Qwiic connectors.")
@@ -855,8 +927,21 @@ def build_circuit():
     j8 = Part("Library", "SM04B-SRSS-TB", ref="J8")
     j8.fields["LCSC"] = "C160404"
     design_intent(j8, "Qwiic/STEMMA QT I2C connector 2 for daisy-chain peripherals.", group="I2C", placement="Board edge with matching orientation/silkscreen to Qwiic convention.")
+    f2 = Part("Library", "0805L050WR", ref="F2")
+    f2.fields["LCSC"] = "C207022"
+    design_intent(f2, "500mA hold resettable PTC limiting the user-accessible Qwiic 3.3V rail to protect the main 3.3V bus from hot-plug faults.", group="I2C", placement="Between 3V3 rail and both Qwiic connector VCC pins; label Qwiic max current on silkscreen.")
+    v3v3 += f2[1]
+    qwiic_3v3 += f2[2]
+    u14 = Part("Library", "ESDA6V1BC6", ref="U14")
+    u14.fields["LCSC"] = "C495220"
+    design_intent(u14, "Dual-line use of quad bidirectional ESD array protecting Qwiic SDA/SCL hot-plug lines.", group="I2C", placement="Place closest to Qwiic connectors with very short ground return to plane.")
+    i2c_sda += u14[1]
+    i2c_scl += u14[6]
+    gnd += u14[2], u14[5]
+    u14[3] += NC
+    u14[4] += NC
     gnd += j7[1], j8[1], j7[5], j7[6], j8[5], j8[6]
-    v3v3 += j7[2], j8[2]
+    qwiic_3v3 += j7[2], j8[2]
     i2c_sda += j7[3], j8[3]
     i2c_scl += j7[4], j8[4]
 
@@ -911,8 +996,8 @@ def build_circuit():
     design_intent(j9, "General-purpose RP2350B breakout header for unused GPIO plus power references.", group="GPIO breakout", placement="Board edge with labels for each GPIO/power pin.")
     v3v3 += j9[1]
     gnd += j9[2]
-    u1[28] += j9[3]
-    u1[36] += j9[4]
+    imu_int += j9[3]
+    mode_btn += j9[4]
     u1[37] += j9[5]
     u1[38] += j9[6]
     u1[40] += j9[7]
@@ -923,7 +1008,7 @@ def build_circuit():
     u1[46] += j9[12]
     u1[47] += j9[13]
     u1[48] += j9[14]
-    u1[49] += j9[15]
+    batt_adc += j9[15]
     u1[52] += j9[16]
     u1[53] += j9[17]
     u1[54] += j9[18]
@@ -937,9 +1022,9 @@ def build_circuit():
     v3v3 += j10[2]
     gnd += j10[3]
 
-    j11 = Part("Connector_Generic", "Conn_01x06", ref="J11", value="PWM", footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+    j11 = Part("Connector_Generic", "Conn_01x06", ref="J11", value="PWM_I2S", footprint="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
     j11.fields["LCSC"] = "NONE"
-    design_intent(j11, "PWM-capable GPIO breakout header for RC servos/ESC signal wiring; power is reference only, not motor/servo bulk power.", group="GPIO breakout", placement="Board edge with PWM labels on silkscreen.")
+    design_intent(j11, "PWM/I2S-capable GPIO breakout: label GPIO33-36 as PWM plus alternate I2S_BCLK/LRCLK/DOUT/DIN for audio experiments; power is reference only, not motor/servo bulk power.", group="GPIO breakout", placement="Board edge with PWM/I2S alternate-function labels on silkscreen.")
     u1[42] += j11[1]
     u1[43] += j11[2]
     u1[44] += j11[3]

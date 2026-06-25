@@ -1,0 +1,321 @@
+(footprint "LGA-12_L2.0-W2.0-P0.50-BL"
+	(version 20241229)
+	(generator "easyeda2kicad-ts")
+	(layer "F.Cu")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -4.88 0)
+		(layer "F.SilkS")
+		(uuid "4eda7304-7fe4-401a-a43d-c0b82a3675be")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LGA-12_L2.0-W2.0-P0.50-BL"
+		(at 0 4.88 0)
+		(layer "F.Fab")
+		(uuid "82161571-3294-4b2b-92e2-aa4a7a16d99f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a3582279-fe02-4e57-b5a8-189f7f55b5b0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9baa8fbe-cb51-472b-b70b-0f37747dff3f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part" "C478483"
+		(at 0 6.88 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "179a5e53-a81e-4acf-9723-644add986636")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Part Name" "LIS3MDLTR"
+		(at 0 8.88 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fb49dc37-c627-42b6-a27c-6b8a32c45f27")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "ST(意法半导体)"
+		(at 0 10.88 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fccc7892-ef48-4cdf-80ef-38e13c2085b6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "%R"
+		(at 0 0)
+		(layer "F.Fab")
+		(uuid "204872e4-accb-4101-b6a8-89476d888aa0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -1.27 0.51)
+		(end -1.27 1.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d1fba0de-74bb-4244-b2d6-803c39bb5549")
+	)
+	(fp_line
+		(start -1.27 1.14)
+		(end -1.04 1.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ddfb3324-60b8-4038-99fd-efb510caa87c")
+	)
+	(fp_line
+		(start -1.01 -1.14)
+		(end -1.27 -1.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8203cb93-4425-4fc9-929a-23d36b343b0d")
+	)
+	(fp_line
+		(start -1.27 -1.14)
+		(end -1.27 -0.51)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6526d195-7db8-45ad-b192-e30be9be0879")
+	)
+	(fp_line
+		(start 1.27 0.51)
+		(end 1.27 1.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f8f821ec-40d9-4d89-b6ff-40f3b49f66a1")
+	)
+	(fp_line
+		(start 1.27 1.14)
+		(end 1.02 1.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4510480a-d4f4-4edc-8972-224240e4b7a1")
+	)
+	(fp_line
+		(start 1.02 -1.14)
+		(end 1.27 -1.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "445439da-d6ca-4d2c-9a52-4962b418e02a")
+	)
+	(fp_line
+		(start 1.27 -1.14)
+		(end 1.27 -0.51)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "89a0f0c4-18c5-41fe-b8be-5a7021b15cdc")
+	)
+	(fp_line
+		(start -1.6 -1.45)
+		(end 1.6 -1.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6aec2247-b103-42dd-ace4-35455b65f0d5")
+	)
+	(fp_line
+		(start 1.6 -1.45)
+		(end 1.6 1.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b9d966dc-abd5-4591-b616-568748b7db5c")
+	)
+	(fp_line
+		(start 1.6 1.9)
+		(end -1.6 1.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "68590065-6b96-4ee8-95c0-0609fd600120")
+	)
+	(fp_line
+		(start -1.6 -1.45)
+		(end -1.6 1.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "16ee4f55-fbbc-4d43-a280-aa8949353732")
+	)
+	(pad "12" smd rect
+		(at -0.88 0.25 0)
+		(size 0.5 0.28)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "8a19e277-95b9-4024-aa80-a5ed35e187b5")
+	)
+	(pad "11" smd rect
+		(at -0.88 -0.25 0)
+		(size 0.5 0.28)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "f1bb9ff4-01d5-4d3a-9f6b-0f29ed8a5667")
+	)
+	(pad "10" smd rect
+		(at -0.75 -0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "9d63d04c-9411-48ab-a144-46f0350d7d9e")
+	)
+	(pad "9" smd rect
+		(at -0.25 -0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "ce9db0c6-13dd-4058-9e27-5d0078f2086c")
+	)
+	(pad "8" smd rect
+		(at 0.25 -0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "384ae2ee-6c9b-4f45-9d31-0dca660d34fa")
+	)
+	(pad "7" smd rect
+		(at 0.75 -0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "2b22869a-370e-42fa-a998-08637a383e6f")
+	)
+	(pad "6" smd rect
+		(at 0.88 -0.25 0)
+		(size 0.5 0.28)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "99fd7fa1-c821-4906-9a7a-7328839d9e72")
+	)
+	(pad "5" smd rect
+		(at 0.88 0.25 0)
+		(size 0.5 0.28)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "25743588-b228-4a56-bd79-669e28e99aa3")
+	)
+	(pad "4" smd rect
+		(at 0.75 0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "8c354bfe-cf59-4e73-a2c8-23917b3abaeb")
+	)
+	(pad "3" smd rect
+		(at 0.25 0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "8164e1ef-58f9-4ada-9a3a-4e8f2d95a565")
+	)
+	(pad "2" smd rect
+		(at -0.25 0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "c2415467-e553-4edf-851a-c105e5a00ed2")
+	)
+	(pad "1" smd rect
+		(at -0.75 0.88 0)
+		(size 0.28 0.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "92dae6e9-4107-4520-b7b4-6c7c070349bd")
+	)
+	(fp_circle
+		(center -1 1)
+		(end -0.97 1)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "61b77c47-191e-4c2d-b67e-31835981324f")
+	)
+	(fp_circle
+		(center -0.75 1.29)
+		(end -0.68 1.29)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "Cmts.User")
+		(uuid "76c47fce-15c1-4251-8a49-120f3fd00eda")
+	)
+	(fp_circle
+		(center -0.75 1.46)
+		(end -0.68 1.46)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8de2bd3f-d768-45d9-a6ce-6515c5f36f7d")
+	)
+)

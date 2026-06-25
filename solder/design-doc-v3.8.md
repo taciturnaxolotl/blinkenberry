@@ -6,7 +6,7 @@
 
 Author: Kieran | Date: February 2026 | Planned Quantity: 5 boards
 
-> **v3.8 input-stage upgrade.** Replaces the Stage-1 buck (TPS54331, 30V abs-max) with the **LMR16030SDDAR (60V abs-max)** and the input TVS (SMBJ18A, 18V standoff) with the **SMBJ24A (24V standoff / 38.9V clamp)** — removing the only flagged power-section risk in v3.7: the SMBJ18A's 18V standoff sat just 0.4V above the 17.6V 4S-LiHV peak, and its 29.2V clamp sat just 0.8V under the TPS54331's 30V abs-max. The new pair clears the LiHV peak by 6.4V and clamps ~21V under the 60V abs-max. Everything downstream of VPWR (OR-ing, PD, 3.3V buck, MCU, comms) is unchanged. Changes flagged inline.
+> **v3.8 schematic implementation + audit revision.** The SKiDL schematic (`circuit.py`) is now built out and passes compile/ERC plus all declared requirements. Finalized the input system as a complete chain rather than just a regulator swap: LMR16030 60V Stage-1 buck, 60V/2A input PTC, SMBJ20A battery TVS, 60V P-channel OR-ing/load-switch FETs with 18V gate-source clamps, LTC4414 VIN/SENSE damping, USBLC6 data-only ESD, and SMBJ11A dedicated USB VBUS TVS for 9V PD. Also corrected RP2350 hardware SPI/UART pinmux, ESP32-C6 pass-through flashing wiring with CTS/RTS flow-control option, RP2350 BOOTSEL wiring, LED polarity/assignments, CAN/RS485 robustness, Qwiic ESD/protected power, MODE button, and power/PWM/I2S/ADC breakout headers. Current schematic is the source of truth for this revision.
 > 
 > **v3.7 design-review revision.** Resolves issues found in audit of v3.5: added required QSPI boot flash and 12MHz USB crystal; swapped CAN transceiver to FD-rated MCP2562FD; added USB-C receptacle + USB ESD; reworked power OR-ing to a correct 3-FET topology with deterministic battery-priority (PD capped at 9V); swapped input TVS to SMBJ18A (clamp under buck abs-max); replaced 3.3V LDO with a 2A buck; corrected battery-ADC divider; fixed CAN-activity LED drive; scrubbed stale BMI270 references (IMU is LSM6DSOX). Changes are flagged inline.
  
@@ -39,7 +39,7 @@ The board acts as a signal processing hub for logic and communication only. Moto
 - XT-30 and USB-C on opposite short edges — separated power inputs route cleanly to OR-ing circuit
 - CAN and RS485 headers on one long edge (motor-facing side)
 - GPIO breakout headers on remaining edges
-- SWD and programming buttons accessible from one corner
+- SWD header and programming buttons accessible from one corner; SWD also exposes RUN/reset
  
 ---
  
@@ -53,18 +53,20 @@ The **RP2350B** variant is selected over the standard RP2350A. The B variant pro
 | ESP32-C6 control (EN, BOOT) | 2 |
 | CAN controller SPI (MOSI, MISO, SCK, CS, INT) | 5 |
 | RS485 UART (TX, RX, DE/RE) | 3 |
-| LSM6DSOX IMU I2C (SDA, SCL) | 2 |
+| 9DoF IMU/magnetometer I2C (SDA, SCL, INT) | 3 |
 | MicroSD SPI (MOSI, MISO, SCK, CS) | 4 |
-| Buttons (BOOT, RESET, USER) | 3 |
-| SWD (SWDIO, SWDCLK) | 2 |
+| Buttons (BOOT, RESET, USER, MODE) | 4 |
+| SWD (SWDIO, SWDCLK; RUN/reset also exposed on header) | 2 |
 | LEDs, battery ADC | 3 |
 | **Reserved total** | **~30** |
  
-Remaining ~18 GPIO broken out to headers for project-specific use. Several PWM-capable GPIO should be clearly labelled in the breakout for future I2S or audio use (relevant to the violin project). A full pin allocation map must be completed before schematic work begins.
+Remaining GPIO are broken out to headers for project-specific use, including a general GPIO header, a PWM/I2S-labelled signal header, and an ADC/GPIO header for GPIO45–GPIO47. The schematic pin allocation is now concrete and reconciled against RP2350 hardware functions: SPI0 uses GPIO0/GPIO2/GPIO3 plus separate CS pins, SPI1 uses GPIO8–GPIO11, UART0 handles RS485 on GPIO16/GPIO17, UART1 handles ESP32-C6 pass-through flashing on GPIO24/GPIO25 plus CTS/RTS on GPIO26/GPIO27, IMU_INT moved to GPIO22, MODE button uses GPIO28, battery ADC moved to GPIO40_ADC0, and LED5 moved to GPIO31.
  
-**SPI bus assignment:** MicroSD and CAN controller share SPI0; ESP32-C6 gets dedicated SPI1. This prevents bus contention and allows both to operate independently. Assign deliberately during pin allocation — do not leave to router.
+**SPI bus assignment:** MicroSD and CAN controller share SPI0; ESP32-C6 gets dedicated SPI1. Hardware pinmux is fixed in the schematic: SPI0 MISO=GPIO0, SCK=GPIO2, MOSI=GPIO3, SD_CS=GPIO1, CAN_CS=GPIO4, CAN_INT=GPIO5. SPI1 MISO=GPIO8, CS=GPIO9, SCK=GPIO10, MOSI=GPIO11, with additional ESP INT/handshake lines on GPIO12/GPIO13.
+
+**UART / button allocation:** UART1 to ESP32-C6 uses GPIO24 TX, GPIO25 RX, GPIO26 CTS, GPIO27 RTS. GPIO22 is LSM6DSOX INT1 (`IMU_INT`). GPIO28 is a second user/MODE button for boot-time mode selection. GPIO40_ADC0 is the battery ADC input.
  
-**ESP32-C6 control lines:** Two GPIO from RP2350 connect to ESP32-C6 EN and BOOT pins. This allows the RP2350 to hard-reset and bootstrap the ESP32-C6 programmatically — useful for remote firmware updates to the wireless subsystem without physical access.
+**ESP32-C6 control lines:** RP2350 GPIO14 connects to ESP32-C6 EN and GPIO15 connects to ESP32-C6 IO9/BOOT. This allows the RP2350 to hard-reset and bootstrap the ESP32-C6 programmatically — required for USB pass-through flashing and useful for remote firmware updates to the wireless subsystem without physical access.
  
 The RP2350's PIO state machines are a core reason for selection — cycle-accurate timing for motor signals and custom protocols without CPU overhead.
 
@@ -94,11 +96,13 @@ SPI is preferred over UART for the RP2350↔ESP32-C6 link — faster, more deter
  
 ### 4.3 ESP32-C6 Programming Interface
  
-The RP2350 acts as a USB-UART bridge for flashing the ESP32-C6, using one of its cores to pipe USB CDC (virtual serial port) to UART1 (GPIO24 TX / GPIO31 RX). GPIO25 is reserved exclusively for LED5 / BOOTSEL OTP — it was originally assigned to UART1 RX but moved to GPIO31 to avoid conflict. From the PC, esptool.py sees a standard serial port and flashes the ESP32-C6 exactly as if it were connected via a native USB-UART adapter.
+The RP2350 acts as a USB-UART bridge for flashing the ESP32-C6, using one of its cores to pipe USB CDC (virtual serial port) to UART1. The final schematic uses the valid RP2350 UART1 pair **GPIO24 TX / GPIO25 RX**; GPIO25 is therefore reserved for ESP flashing receive and is no longer used for LED5. From the PC, esptool.py sees a standard serial port and flashes the ESP32-C6 exactly as if it were connected via a native USB-UART adapter.
 
 **Pass-through flashing wiring locked in schematic:**
-- RP2350 **GPIO24** → net `ESP_TXD` → ESP32-C6 **RXD0** (U8 pin 30). This is RP transmit into the ESP ROM bootloader.
-- RP2350 **GPIO31** ← net `ESP_RXD` ← ESP32-C6 **TXD0** (U8 pin 31). This is ESP transmit back to the RP USB-CDC bridge.
+- RP2350 **GPIO24 / UART1 TX** → net `ESP_TXD` → ESP32-C6 **RXD0** (U8 pin 30). This is RP transmit into the ESP ROM bootloader.
+- RP2350 **GPIO25 / UART1 RX** ← net `ESP_RXD` ← ESP32-C6 **TXD0** (U8 pin 31). This is ESP transmit back to the RP USB-CDC bridge.
+- RP2350 **GPIO26 / UART1 CTS** ← net `ESP_RTS` ← ESP32-C6 **IO2**. Optional hardware flow-control input to RP2350; weak 100kΩ pull-up keeps it idle-high if ESP resets.
+- RP2350 **GPIO27 / UART1 RTS** → net `ESP_CTS` → ESP32-C6 **IO3**. Optional hardware flow-control output from RP2350.
 - RP2350 native USB D+/D− routes through 27Ω series resistors to the USB-C connector, so the host enumerates the RP2350 as the USB CDC bridge.
  
 The DTR and RTS USB control lines are mapped in RP2350 bridge firmware to the two ESP32-C6 control nets: RP2350 **GPIO14** → `ESP_EN` → ESP32-C6 **EN** (chip enable / reset, U8 pin 8), and RP2350 **GPIO15** → `ESP_BOOT` → ESP32-C6 **IO9** (BOOT strap, U8 pin 23). Both nets have 10kΩ pull-ups so the ESP32-C6 boots normally by default; the RP2350 actively pulls them low/high in the esptool reset sequence. esptool.py toggles these automatically as part of its standard handshake — the ESP32-C6 resets into flash mode without any manual button pressing. *(The "GPIO13/14" in v3.5 was ambiguous; the controlled pins are the ESP32-C6's EN and IO9 boot-strap; the RP2350-side GPIO are now concretely assigned as GPIO14/GPIO15 in the schematic.)*
@@ -139,7 +143,7 @@ The devboard has two logic power inputs — XT-30 (field use) and USB PD (bench/
 | Motor power | **No — direct battery pigtail** | No | — |
 | Max current | ~1–2A (logic only) | ~1–2A (logic only) | — |
 
-*PD voltage capped at 9V (was "up to 20V"). 9V is a USB-PD mandatory fixed PDO (universally supported, unlike the optional 12V), gives the 5V buck ample headroom, and keeps the OR-ing P-FET Vgs at −9V — well inside the AO3407 ±20V limit with no gate clamp needed. Critically, 9V is always below the 4S battery range (13.2–16.8V), so the ideal-diode OR-ing yields **deterministic battery-priority** whenever the battery is present (see 5.5). The board is logic-only (~6W), so there is no reason to negotiate higher.*
+*PD voltage capped at 9V (was "up to 20V"). 9V is a USB-PD mandatory fixed PDO (universally supported, unlike the optional 12V), gives the 5V buck ample headroom, and keeps the USB path below the battery range. The schematic now uses 60V P-channel MOSFETs with 18V gate-source clamps, so transient Vgs is bounded even under TVS events. Critically, 9V is always below the 4S battery range (13.2–16.8V nominal, 17.6V LiHV peak), so the ideal-diode OR-ing yields **deterministic battery-priority** whenever the battery is present (see 5.5). The board is logic-only (~6W), so there is no reason to negotiate higher.*
  
 ### 5.3 Battery Distribution (Per Project)
  
@@ -147,7 +151,13 @@ Motor controllers are powered by a parallel battery pigtail harness assembled pe
  
 ### 5.4 USB Power Delivery
  
-**STUSB4500** autonomous PD sink controller. Negotiates a pre-programmed voltage without any software involvement — configured once via I2C at board bring-up. Keeps the power subsystem independent of application firmware.
+**STUSB4500** autonomous PD sink controller. Negotiates a pre-programmed voltage autonomously after its NVM has been configured. The PDO/NVM settings are **not hardware-strappable**: there are no resistor/pin strap options for PDO2/PDO3 or `POWER_ONLY_ABOVE_5V`. They must be written digitally over I2C into the STUSB4500 internal NVM, or loaded into volatile registers at each boot. Once NVM is programmed, normal PD negotiation needs no application firmware.
+
+**Production configuration options:**
+- Preferred prototype flow: power the board from battery or a bench supply, then have RP2350 bring-up firmware program the STUSB4500 over the shared I2C bus once. Keep a firmware guard so NVM is not repeatedly burned; NVM endurance is finite.
+- Fixture flow: use Qwiic/test pads/SDA/SCL/GND plus a powered board to program the STUSB4500 with an external I2C tool during PCBA test.
+- High-volume flow: order pre-programmed STUSB4500 devices if the supplier/MOQ supports it.
+- Do **not** rely on factory defaults: typical defaults enable 5V passthrough and include higher PDOs such as 15V/20V, which breaks the board's intended 9V-only, no-5V-fallback behavior.
 
 **NVM configuration:**
 - **PDO1 = 5V** (hard-locked by the PD spec; not changeable).
@@ -158,32 +168,35 @@ Motor controllers are powered by a parallel battery pigtail harness assembled pe
  
 ### 5.5 Power OR-ing
 
-**Three** AO3407 P-channel MOSFETs in an LTC4414 ideal-diode OR. The previous two-FET scheme was reworked after a datasheet-level review found two faults (see *Corrections* below). Both OR-ing drains meet at VPWR, which feeds the LMR16030 buck. The LTC4414 regulates an ideal diode on the battery path and its open-drain STAT pin controls the USB OR-ing FET; **priority always follows the higher rail**, and because PD is fixed at 9V (always < the 13.2–16.8V battery), the battery wins whenever it is present.
+**Three ZXMP6A17E6TA 60V P-channel MOSFETs** in an LTC4414 ideal-diode OR. The schematic was audited after initial implementation and corrected for real P-FET body-diode direction (P-FET body diode is drain→source). Battery priority is deterministic because USB-PD is fixed at 9V and the battery rail is always higher when present. Both OR-ing drains/sources meet at VPWR, which feeds the LMR16030 buck.
 
-**How the LTC4414 OR works (datasheet-confirmed):** the controller keeps VIN→SENSE at a ~20mV forward drop. When VIN (battery) ≥ SENSE (VPWR), the battery FET is on and STAT is high-Z. When SENSE rises above VIN (battery removed, USB carrying the load), GATE pulls high to turn the battery FET off (body diode reverse-biased → no backfeed into the battery) and STAT pulls low to enable the USB OR-ing FET.
+**Input protection before OR-ing:**
+- XT-30 positive enters `VBAT_IN`, then passes through **F1 3425L200/60MR (C20349216)**, a 60V / 2A-hold resettable PTC, to create `VBAT`. This limits sustained TVS/reverse-polarity/fault current on the logic board input. The XT-30 itself remains hand-solder/DNP in PCBA.
+- **D1 SMBJ20A (C364296)** clamps `VBAT` to GND. Its 20V standoff clears 17.6V LiHV normal operation; 32.4V max clamp stays below the 40V/60V protected path parts when paired with the 60V PTC and 60V MOSFETs.
+- USB-C `VBUS` has its own **D8 SMBJ11A (C5353257)** TVS: 11V standoff clears a 9V PD PDO including tolerance; 18.2V clamp gives margin below the 20V connector rating and the STUSB4500 28V abs-max.
+
+**How the LTC4414 OR works (datasheet-confirmed):** the controller regulates the battery P-FET to maintain a small forward drop from VIN to SENSE. When battery input is available and higher than VPWR, Q1 is enhanced and STAT is high-Z. When VPWR is held above VIN by USB, the LTC4414 turns Q1 off and STAT pulls low to enable the USB OR-ing FET.
 
 **VBAT path (Q1 — battery ideal-diode FET):**
-- SMBJ24A TVS across the XT-30 input (24V standoff, 38.9V clamp — see 5.6 for the upgrade rationale).
-- Q1: **source → VBAT**, **drain → VPWR**, gate → LTC4414 GATE pin. Body diode points VBAT→VPWR.
-- LTC4414 VIN → VBAT (Kelvin trace), SENSE → VPWR (Kelvin trace), CTL → GND (automatic mode).
-- 1–5Ω + 0.1–10µF RC damper on VIN and on SENSE to keep hot-plug ringing under the LTC4414's +40V abs-max.
+- Q1: **drain pins → VBAT**, **source → VPWR**, gate → LTC4414 GATE pin. Body diode points VBAT→VPWR, allowing startup and blocking VPWR backfeed into VBAT when the FET is off.
+- LTC4414 VIN and SENSE use Kelvin sense routing with implemented hot-plug damping: 4.7Ω series resistors and 1µF/50V capacitors to GND on both VIN and SENSE sense nodes.
+- LTC4414 CTL → GND for automatic ideal-diode mode.
 
 **USB PD path (Q2 — sink switch, Q3 — OR-ing FET):**
-- Q2 (sink/load switch): gated by STUSB4500 **VBUS_EN_SNK** (active-low, high-voltage open-drain, 28V-rated — designed to drive a P-FET gate referenced to VBUS). Source → VBUS (post-connector), drain → VPWR_USB, gate pull-up 100kΩ to VBUS. Stays off until PD negotiation completes, then turns on. **This is the only thing VBUS_EN_SNK drives.**
-- Q3 (OR-ing FET): **source → VPWR_USB**, **drain → VPWR**, gate → LTC4414 **STAT** pin with 100kΩ pull-up to VPWR_USB. Body diode points VPWR_USB→VPWR. STAT (and nothing else) controls this gate.
-- Sequence: PD negotiates 9V → VBUS_EN_SNK pulls low → Q2 on → VPWR_USB live. If the battery is absent (or below 9V), SENSE exceeds VIN, STAT pulls low, Q3 turns on, USB powers VPWR. If the battery is present (>9V), STAT is high-Z, Q3 stays off, and its body diode is reverse-biased so the battery cannot backfeed the STUSB4500.
+- Q2 (sink/load switch): **source → VBUS**, **drain pins → VPWR_USB**, gate driven only by STUSB4500 **VBUS_EN_SNK** through a 22k/100Ω gate network with 100kΩ pull-up to VBUS. A BZT52C18 18V zener clamps Q2 Vgs.
+- Q3 (USB OR-ing FET): **drain pins → VPWR_USB**, **source → VPWR**, gate driven only by LTC4414 **STAT** with 100kΩ pull-up to VPWR. Body diode points VPWR_USB→VPWR, allowing USB startup but blocking battery/VPWR backfeed into the USB path when Q3 is off. A BZT52C18 18V zener clamps Q3 Vgs.
+- Sequence: PD negotiates 9V → VBUS_EN_SNK pulls low → Q2 on → VPWR_USB live. If the battery is absent/lower, STAT pulls low, Q3 turns on, and USB powers VPWR. If the battery is present (>9V), STAT is high-Z, Q3 stays off, and VPWR cannot backfeed VBUS.
 
-**Priority:** Battery-priority is **deterministic** because 9V PD < battery voltage — no CTL trickery needed; CTL is simply grounded for automatic mode. USB takes the load only when the battery is gone. All three FETs see Vds well under 30V and Vgs ≤ −9V (USB path) or ≤ −16.8V (battery path), both inside the AO3407 ±20V limit — no gate Zener required.
-
-**Corrections from prior revision (v3.5 two-FET scheme):**
-1. *Priority was backwards.* The old text claimed "CTL low = VBAT priority." With VIN=battery and SENSE=VPWR in automatic mode, the LTC4414 actually gives priority to whichever rail is **higher** — so a higher USB rail would have won. Fixed structurally by capping PD at 9V (always below the battery) so the battery is always the higher, priority rail.
-2. *Two drivers fought over one gate.* The old scheme wired **both** STAT and VBUS_EN_SNK onto the single USB-FET gate. With the battery present and higher, VBUS_EN_SNK (low after negotiation) would have forced that FET on, back-feeding the battery into the STUSB4500 output through the conducting P-FET. Split into two FETs: VBUS_EN_SNK drives only the sink switch (Q2); STAT drives only the OR-ing FET (Q3). Each gate has exactly one driver.
+**Corrections from earlier drafts:**
+1. The original two-FET idea let VBUS_EN_SNK and STAT fight over one gate. The final design separates Q2 and Q3 so each gate has exactly one driver.
+2. The first SKiDL implementation had P-FET source/drain orientation backwards for ideal-diode reverse blocking. Final schematic uses drain=input/source=output for Q1/Q3 ideal-diode paths.
+3. AO3407 30V FETs were replaced by 60V ZXMP6A17E6TA parts and gate-source zeners so the SMBJ20A/SMBJ11A clamps are below the full protected path ratings.
  
 ### 5.6 Voltage Regulation
  
 **Stage 1 — Buck converter:** **LMR16030SDDAR (C136648)**. TI 60V non-synchronous buck, 5V/3A output, SO-8-EP (HSOIC-8 with thermal pad). Input range 4.3–60V; **60V absolute max**. Well stocked on LCSC (~87k units), minimum order of 1.
 
-*Upgraded from the TPS54331 (30V abs-max) in v3.8.* The v3.7 input stage was the only flagged risk in the power section: the buck's 30V abs-max forced a TVS clamp below 30V, which forced the SMBJ18A (29.2V clamp), whose 18V standoff then sat only 0.4V above the 17.6V 4S-LiHV peak — two tight margins stacked at once (0.4V standoff headroom over LiHV, 0.8V clamp headroom under abs-max). The LMR16030's **60V abs-max breaks the constraint chain**: it permits the **SMBJ24A (C123819)** — 24V standoff (clears the 17.6V LiHV peak by 6.4V, and well above the 16.8V LiPo, so it never conducts in normal operation) and 38.9V clamp (~21V under the 60V abs-max). Actual VPWR never exceeds ~17.6V (4S LiHV) or 9V (PD), so the LMR16030 runs at low duty in a comfortable mid-range. Both the old and new parts are non-synchronous (external catch diode either way), so the swap is part-count-neutral; it trades the TPS54331's larger ~260k stock for the LMR16030's still-healthy ~87k and a tighter ~500kHz layout under the thermal pad — acceptable since the board is being routed fresh.
+*Upgraded from the TPS54331 (30V abs-max) in v3.8, then re-audited as a complete protected input chain.* The first v3.8 draft paired the 60V LMR16030 with an SMBJ24A TVS, but the full audit showed the OR-ing FETs/controller, fuse, and gate stress must be protected as a system — not just the buck VIN pin. The final design uses an **SMBJ20A (20V standoff / 32.4V clamp)** on the battery path, a **60V PTC**, **60V P-FETs**, and **18V gate-source clamps**. Actual VPWR never exceeds ~17.6V (4S LiHV) or 9V (PD), so the LMR16030 runs at low duty in a comfortable mid-range. The LMR16030 remains the right Stage-1 regulator because its 60V operating/abs-max margin makes the protection chain practical.
 
 **LMR16030 power-stage values (9–17.6V in → 5V/3A out, from datasheet):**
 - Internal feedback reference: 0.75V. Divider for 5V: R_FBT = 100kΩ (VOUT→FB), R_FBB = 17.8kΩ (FB→GND), E96 1% → 4.96V (within tolerance of 5V).
@@ -264,13 +277,22 @@ PWM-capable GPIO broken out to a header for conventional analog RC servos and ba
  
 ## 7. Onboard Peripherals
  
-**LSM6DSOX IMU** — 6-axis (accel + gyro) over I2C. Onboard machine learning core and sensor hub. Useful across all project types for orientation tracking and stabilisation. Shared I2C bus with Qwiic connectors. I2C address 0x6A/0x6B (SDO-selectable).
+**9DoF sensor-fusion block** — **LSM6DSOXTR + LIS3MDLTR**. The LSM6DSOX provides 3-axis accelerometer + 3-axis gyro on the board's primary I2C bus, while the LIS3MDL provides the missing 3-axis magnetometer on the LSM6DSOX auxiliary sensor-hub I2C bus (`SCX/SDX`). The RP2350 reads the LSM6DSOX as the primary device; firmware configures the LSM6DSOX sensor hub to poll the LIS3MDL and align accel/gyro/mag samples for fusion.
+
+Schematic details:
+- LSM6DSOX primary I2C address is 0x6A (`SA0` grounded); `CS` is tied high to select I2C mode.
+- LIS3MDL address is 0x1C (`SA1` grounded); `CS` is tied high to select I2C mode.
+- Auxiliary sensor-hub I2C has 10kΩ pull-ups to 3.3V on `MAG_SCL`/`MAG_SDA`.
+- LIS3MDL `DRDY` routes through a 1kΩ series resistor to LSM6DSOX `INT2/MDRDY` for sensor-hub synchronization.
+- LSM6DSOX `INT1` routes to RP2350 GPIO22 (`IMU_INT`) for host data-ready/FIFO timing.
+
+**Magnetometer placement warning:** unlike accel/gyro, magnetometers are highly layout/environment sensitive. Place LIS3MDL as far as practical from buck inductors, XT-30/VBUS current loops, steel screws/standoffs, speakers/magnets, and motor wiring. If robot magnetic interference is too high, use an external Qwiic magnetometer mounted away from the powertrain and fuse it in firmware instead.
  
 **MicroSD slot** — SPI, RP2350-owned. Used for data logging (IMU, CAN telemetry, packet captures relayed from ESP32-C6), config files, and firmware images.
  
-**2× Qwiic / STEMMA QT** — JST-SH 4-pin I2C connectors. Daisy-chain I2C peripherals (displays, sensors) without soldering.
+**2× Qwiic / STEMMA QT** — JST-SH 4-pin I2C connectors. Daisy-chain I2C peripherals (displays, sensors) without soldering. Qwiic 3.3V is isolated from the main 3.3V rail through a **Littelfuse 0805L050WR (C207022) 500mA-hold resettable PTC**, creating `QWIIC_3V3`; silkscreen should mark the Qwiic current limit. SDA/SCL are protected at the connector side by an **ST ESDA6V1BC6 (C495220)** ESD array.
  
-**User interface** — BOOT and RESET buttons (required for RP2350 flashing), one user-programmable button, SWD debug header, 5× status LEDs (all warm amber NCD0603Y1, 586–595nm — consistent visual language across the board).
+**User interface** — BOOT and RESET buttons (required for RP2350 flashing), USER and MODE buttons, 1×5 SWD debug header with 3V3/SWDIO/SWDCLK/GND/RUN, 5× status LEDs (all warm amber NCD0603Y1, 586–595nm — consistent visual language across the board).
  
 **LED assignment:**
  
@@ -280,17 +302,17 @@ PWM-capable GPIO broken out to a header for conventional analog RC servos and ba
 | LED2 | 3.3V rail indicator | Always-on, resistor to 3.3V rail | 0 | ~3mA | 430Ω |
 | LED3 | CAN TX/RX activity | Driven by a dedicated RP2350 GPIO (firmware blink) | 1 | ~3mA | 430Ω |
 | LED4 | ESP32-C6 status | ESP32-C6 GPIO (not RP2350) | 0 | ~3mA | 430Ω |
-| LED5 | User / BOOTSEL LED | RP2350 GPIO25 | 1 | ~5mA | 270Ω |
+| LED5 | User LED | RP2350 GPIO31 | 1 | ~5mA | 270Ω |
  
 **Visual hierarchy:** Power rail and activity LEDs run at 3mA — clearly visible but not aggressive. LED5 runs at 5mA and is intentionally brighter, giving it visual priority as the primary status indicator and making blinks stand out against the always-on background.
 
 *LED3 drive corrected:* the v3.5 plan tapped the MCP2517FD INT/TX line directly. INT is an active-low open-drain interrupt — loading it with an LED would corrupt the interrupt timing and wouldn't produce clean activity blinks. LED3 is instead driven by a spare RP2350 GPIO that firmware toggles on CAN TX/RX activity (costs 1 GPIO; the budget still has ~17 free). This keeps the INT line clean for the controller.
  
-**LED5 / GPIO25 dual role — BOOTSEL LED:** LED5 is wired to GPIO25, the conventional RP2350/RP2040 user LED pin used as the default by MicroPython, the C SDK, and most community examples. Additionally, the RP2350B bootrom supports an OTP bit (`ENABLE_BOOTSEL_LED`, `BOOT_FLAGS0`) that automatically blinks a nominated GPIO during BOOTSEL/USB boot mode — before any firmware runs. Configure this OTP bit to GPIO25 during board bring-up so LED5 blinks automatically whenever the board is in flash mode. This gives visual confirmation of BOOTSEL entry with no firmware involvement and costs zero extra GPIO or hardware. Note: this feature is RP2350B-specific — there is a silicon bug on the A variant that prevents it from working, which is one additional reason the B variant was selected.
+**BOOTSEL and LED5 final wiring:** the RP2350 BOOT button is not an arbitrary GPIO; it pulls **QSPI_CS** low during reset so the RP2350 ROM enters USB BOOTSEL mode even on a blank/bricked board. GPIO25 is reserved for UART1 RX from the ESP32-C6 flashing bridge. LED5 therefore moved to **GPIO31** as a firmware-driven user LED; do not configure the RP2350 BOOTSEL LED OTP for GPIO25 on this revision.
  
 All LEDs are warm amber (NCD0603Y1, 586–595nm) for visual cohesion; position and silkscreen labels distinguish function.
  
-**GPIO breakout** — remaining RP2350B GPIO on 2.54mm pitch headers around board edges, with 3.3V and GND references.
+**GPIO breakout** — remaining RP2350B GPIO are broken out on 2.54mm headers with 3.3V/GND references. The schematic includes a general GPIO header, a dedicated PWM/I2S-labelled signal header, a 5V/3.3V/GND auxiliary power header, and an ADC/GPIO header for GPIO45–GPIO47. Label the PWM/I2S header with alternate audio roles (`I2S_BCLK`, `I2S_LRCLK`, `I2S_DOUT`, `I2S_DIN`) so audio experiments do not need a board respin.
  
 ---
  
@@ -315,22 +337,34 @@ All LEDs are warm amber (NCD0603Y1, 586–595nm) for visual cohesion; position a
 | System crystal | ABM8-12.000MHZ-12-B1U-T | C1986854 | **REQUIRED for USB** — 12MHz ±10ppm, 12pF, SMD 3.2×2.5mm; XIN/XOUT + ~18pF load caps; feeds 48MHz USB PLL |
 | Wireless coprocessor | ESP32-C6-MINI-1-N4 | C5736265 | Co-equal peer over SPI1, custom ESP-IDF firmware; 13.2×16.6mm, integrated PCB antenna; 4MB flash |
 | CAN controller | MCP2517FD-H/JHA | C191563 | SPI0; VDFN-14-EP 3×4.5mm; CAN-FD for Moteus, backwards-compatible classic CAN |
+| CAN controller crystal | 3225-40-8-10-10/A | C2981714 | **REQUIRED** — 40MHz crystal for MCP2517FD OSC1/OSC2; SMD3225-4P, 8pF, ±10ppm; load caps currently 15pF each pending layout stray review |
 | CAN transceiver | MCP2562FDT-E/SN | C511335 | **Replaces SN65HVD230 (1Mbps, not FD-rated)**; SOIC-8 CAN-FD up to 8Mbps; VDD=5V, VIO=3.3V (no level shifters); 2.4k+ units |
 | RS485 transceiver | SP3485EN-L/TR | C8963 | SOT-23, half-duplex, failsafe biasing resistors required |
 | USB-C receptacle | TYPE-C-31-M-12 | C165948 | 16-pin USB-C SMD, 20V/5A rated; USB2.0 + CC for PD; 89k+ units |
-| USB data ESD | USBLC6-2SC6 | C7519 | **REQUIRED** — ESD protection for D+/D- (and VBUS); SOT-23-6, USB2.0-rated; 30k+ units |
-| USB PD controller | STUSB4500QTR | C2678061 | QFN-24; autonomous negotiation, no firmware dependency; I2C 0x28; PDO2=9V, POWER_ONLY_ABOVE_5V=1 |
-| Buck converter | LMR16030SDDAR | C136648 | **Replaces TPS54331** (30V abs-max too tight for the input-TVS chain); TI 60V non-sync buck, 5V/3A, SO-8-EP; Vref 0.75V → FB 100k/17.8k, R_T 49.9k (~500kHz), 6.8µH (I_SAT≥5A), 40V/3A Schottky catch diode, 0.1µF boot + 10nF SS; ~87k units in stock |
-| 3.3V regulator | TLV62569DBVR | C141836 | Synchronous buck, 2A, SOT-23-5, ~95% eff @ 5V→3.3V; replaces AP2112K (600mA LDO insufficient + ~1W thermal at worst-case ~690mA load); needs 2.2µH inductor (I_SAT≥3.5A), 4.7µF in / 10µF out, FB divider 453k/100k; 107k+ units in stock |
-| IMU | LSM6DSOXTR | C481766 | 6-axis, I2C; ~$1.48/unit, 5.4k units in stock; ML core + sensor hub; I2C 0x6A/0x6B (no conflict) |
+| USB data ESD | USBLC6-2SC6 | C7519 | **REQUIRED** — ESD protection for D+/D- only; VBUS clamp pin is NC because negotiated PD VBUS is 9V and exceeds the USBLC6 5.25V standoff |
+| USB VBUS TVS | SMBJ11A | C5353257 | Dedicated USB-C VBUS transient clamp for 9V PD; 11V standoff clears 9V PDO tolerance, 18.2V clamp gives margin below the 20V connector rating |
+| USB PD controller | STUSB4500QTR | C2678061 | QFN-24; autonomous after NVM programming; SCL/SDA wired to board I2C for RP2350 or fixture programming; target NVM PDO2=9V, POWER_ONLY_ABOVE_5V=1 |
+| Buck converter | LMR16030SDDAR | C136648 | **Replaces TPS54331**; TI 60V non-sync buck, 5V/3A, SO-8-EP; Vref 0.75V → FB 100k/17.8k, R_T 49.9k (~500kHz), 0.1µF boot + 10nF SS; ~87k units in stock |
+| 5V buck inductor | 0630CDMCCDS-6R8MC | C167295 | Sumida 6.8µH molded inductor; 5A rated, 6.3A saturation, 48mΩ; used with LMR16030 |
+| 5V buck catch diode | SS34 | C8678 | 40V/3A Schottky catch diode required by non-synchronous LMR16030; cathode to SW, anode to GND |
+| 5V buck output capacitors | GRM31CR61C476ME44L ×2 | C385047 | muRata 47µF 16V X5R 1206 ceramic output capacitors for ~100µF total |
+| 3.3V regulator | TLV62569DBVR | C141836 | Synchronous buck, 2A, SOT-23-5, ~95% eff @ 5V→3.3V; replaces AP2112K; FB divider 453k/100k; 107k+ units in stock |
+| 3.3V buck inductor | SRP4020TA-2R2M | C719179 | Bourns 2.2µH shielded inductor; 4A rated, 6A saturation, 61mΩ; used with TLV62569 |
+| RP2350 core-SMPS inductor | IHLP1212BZEV3R3M01 | C21868748 | **REQUIRED** — 3.3µH inductor for RP2350 internal 1.1V core buck; 3.3A rated, 4.5A saturation |
+| IMU accel/gyro | LSM6DSOXTR | C481766 | 6-axis accel/gyro, primary I2C 0x6A, sensor-hub master for LIS3MDL; INT1 to RP2350 GPIO22 |
+| Magnetometer | LIS3MDLTR | C478483 | 3-axis magnetometer on LSM6DSOX auxiliary sensor-hub I2C; completes onboard 9DoF sensing; 13k+ units |
 | Storage | MicroSD slot (push-push SMD) | C113206 | SOFNG TF-015; SPI0 shared with CAN controller; needs assembly fixture |
-| Battery connector | XT30U-M | C99101 | ~$0.16, 35k+ units; **hand-solder only** — do not include in PCBA BOM (wire-solder barrel, not true PCB-mount; avoids fixture surcharge) |
-| OR-ing P-FETs | AO3407 × 3 | C181093 | SOT-23; 30V Vds, ±20V Vgs; Q1=VBAT ideal-diode (LTC4414 GATE), Q2=USB sink switch (VBUS_EN_SNK), Q3=USB OR-ing (LTC4414 STAT); ~$0.016 each, 137k+ units |
-| Input TVS | SMBJ24A | C123819 | **Replaces SMBJ18A** (18V standoff only 0.4V above the 17.6V LiHV peak); SMB (DO-214AA), 24V standoff / 38.9V clamp (≪ LMR16030 60V abs-max); unidirectional; 6.4V standoff margin over LiHV; ~26k units |
+| Battery connector | XT30U-M | C99101 | ~$0.16, 35k+ units; **hand-solder/DNP for PCBA** — wire-solder barrel, not true assembly part; schematic marks it DNP |
+| Battery input PTC | 3425L200/60MR | C20349216 | Littelfuse 60V / 2A-hold resettable PTC in series with XT-30 logic input before VBAT TVS |
+| OR-ing P-FETs | ZXMP6A17E6TA ×3 | C140565 | 60V / 3A P-channel SOT-26; Q1=VBAT ideal diode, Q2=USB sink switch, Q3=USB OR-ing; source/drain orientation follows P-FET body diode direction |
+| Gate-source clamps | BZT52C18 ×2 | C192739 | 18V SOD-123 zeners across Q2/Q3 gate-source to keep Vgs within ±20V during TVS/hot-plug events |
+| Input TVS | SMBJ20A | C364296 | **Replaces SMBJ24A** after full input-path audit; 20V standoff clears 17.6V LiHV, 32.4V clamp stays below the 40V/60V protected power-path parts when paired with 60V P-FETs and 60V PTC |
 | Power OR-ing | LTC4414EMS8#TRPBF | C580900 | MSOP-8; ideal-diode OR controller; ~$3.48, 314 units — pre-purchase with MCP2517FD and STUSB4500 |
 | I2C expansion | 2× JST SM04B-SRSS-TB(LF)(SN) | C160404 | Genuine JST Qwiic/STEMMA QT connector; ~$0.10, 88k+ units |
+| Qwiic rail PTC | 0805L050WR | C207022 | Littelfuse 6V / 500mA-hold resettable PTC feeding `QWIIC_3V3`; protects main 3.3V rail from Qwiic hot-plug faults |
+| Qwiic I2C ESD | ESDA6V1BC6 | C495220 | ST SOT-23-6L bidirectional ESD array; SDA/SCL protected, unused channels NC, ground pins tied to plane near Qwiic connectors |
 | Status LEDs | NCD0603Y1 | C84268 | 0603 warm amber, 586–595nm, Vf typ. 2.0V; 5 per board (25 for 5-board batch), order 40 for rework margin; ~$0.006/unit, 367k+ units in stock |
-| LED resistor (user/BOOTSEL) | 270Ω 0603 1% | — | 1 per board (LED5/GPIO25, ~5mA); basic JLCPCB part |
+| LED resistor (user) | 270Ω 0603 1% | — | 1 per board (LED5/GPIO31, ~5mA); basic JLCPCB part |
 | LED resistors (rail + activity) | 430Ω 0603 1% | — | 4 per board (LED2 3.3V rail, LED3 CAN, LED4 ESP32-C6, ~3mA each); basic JLCPCB part |
 | LED resistor (5V rail) | 1kΩ 0603 1% | — | 1 per board (LED1 5V rail, ~3mA); basic JLCPCB part |
  
@@ -351,20 +385,20 @@ All LEDs are warm amber (NCD0603Y1, 586–595nm) for visual cohesion; position a
 ## 11. Next Steps
  
 **Completed**
-- ⚠️ GPIO pin allocation map — dedicated functions assigned and SPI0/SPI1 split confirmed, but **needs final firmware pinmux reconciliation** against the RP2350B datasheet/SDK: v3.8 schematic currently assigns UART bridge GPIO24 TX / GPIO31 RX, ESP32-C6 control GPIO14→EN and GPIO15→IO9 BOOT, LED5 on GPIO25, and LED3 on GPIO21.
+- ✅ GPIO pin allocation map — reconciled against RP2350 hardware pinmux in the schematic: SPI0 uses GPIO0 MISO / GPIO2 SCK / GPIO3 MOSI with SD_CS on GPIO1 and CAN_CS on GPIO4; SPI1 uses GPIO8 MISO / GPIO9 CS / GPIO10 SCK / GPIO11 MOSI; UART0 RS485 uses GPIO16 TX / GPIO17 RX; UART1 ESP flashing uses GPIO24 TX / GPIO25 RX / GPIO26 CTS / GPIO27 RTS; ESP control GPIO14→EN and GPIO15→IO9 BOOT; IMU_INT on GPIO22; MODE button on GPIO28; BATT_ADC on GPIO40_ADC0; LED5 on GPIO31.
 - ✅ Component selection — all critical ICs chosen with LCSC part numbers confirmed; MCP2517FD VDFN-14 package locked (C191563)
 - ✅ ESP32-C6-MINI-1-N4 selected (C5736265) — footprint and antenna keepout documented
 - ✅ Power architecture finalised — logic-only OR-ing (corrected 3-FET topology, deterministic battery-priority, PD capped at 9V), no VBAT passthrough, per-project battery pigtail for motor controllers; Stage-1 is a 60V LMR16030 buck (v3.8 upgrade from TPS54331) and the 3.3V stage is a 2A buck (TLV62569)
-- ✅ USB-UART bridge approach confirmed — RP2350 bridges USB CDC to UART1 for ESP32-C6 flashing; schematic wiring is GPIO24→ESP RXD0, GPIO31←ESP TXD0, GPIO14→ESP EN, GPIO15→ESP IO9 BOOT
+- ✅ USB-UART bridge approach confirmed — RP2350 bridges USB CDC to UART1 for ESP32-C6 flashing; schematic wiring is GPIO24→ESP RXD0, GPIO25←ESP TXD0, GPIO26 CTS←ESP IO2, GPIO27 RTS→ESP IO3, GPIO14→ESP EN, GPIO15→ESP IO9 BOOT, with IO8 strap pull-up and EN RC reset delay
 
-- ✅ BOM LCSC part numbers confirmed, including v3.7 additions: QSPI flash (W25Q128, C113767), 12MHz crystal (C1986854), USB-C receptacle (C165948), USB ESD (USBLC6-2SC6, C7519), CAN-FD transceiver (MCP2562FD, C511335), Stage-1 buck (LMR16030, C136648), input TVS (SMBJ24A, C123819), 3.3V buck (TLV62569, C141836); LEDs (NCD0603Y1, C84268) and resistors (270Ω, 430Ω, 1kΩ); XT30U-M (C99101) hand-soldered, not in PCBA BOM
-- ✅ LED design finalised — 5× warm amber NCD0603Y1; visual hierarchy (3mA rails/activity, 5mA user LED); LED5 on GPIO25 serves dual role as user LED and RP2350B BOOTSEL indicator via OTP
+- ✅ BOM LCSC part numbers confirmed for all critical active/protection/power-stage parts, including QSPI flash, 12MHz crystal, CAN 40MHz crystal, USB-C receptacle, USB data ESD, USB VBUS TVS, Qwiic I2C ESD, Qwiic PTC, STUSB4500, MCP2517FD/MCP2562FD, LMR16030, TLV62569, 60V PTC, 60V OR-ing FETs, gate zeners, SMBJ20A input TVS, buck inductors/catch diode/output caps, LEDs, Qwiic connectors, and XT30U-M hand-solder/DNP connector
+- ✅ LED/button/breakout design finalised — 5× warm amber NCD0603Y1; USER and MODE buttons; PWM/I2S-labelled header; LED5 is firmware-driven on GPIO31, while BOOTSEL is the QSPI_CS button path
 
 **Remaining**
-1. Pre-purchase LTC4414 (C580900, 314 units), MCP2517FD (C191563), and STUSB4500QTR (C2678061) from LCSC — consign to JLCPCB at order time
+1. Pre-purchase LTC4414 (C580900, thin stock), MCP2517FD (C191563), and STUSB4500QTR (C2678061) from LCSC — consign to JLCPCB at order time. LTC4414 concern is supply-chain availability, not electrical correctness; buy extras early for prototypes.
 2. Define RP2350 / ESP32-C6 SPI message protocol — message types, framing, flow control (can be done in parallel with schematic)
-3. Create KiCad schematic — all subsystems in order: power → MCU (incl. QSPI flash + 12MHz crystal) → ESP32-C6 → CAN → RS485 → IMU → peripherals; verify all footprints match LCSC parts; include RS485 failsafe biasing, STUSB4500 I2C isolation, USB ESD on D+/D-, jumper-selectable CAN termination, ESP32-C6-MINI-1 antenna keepout
+3. Generate/review the KiCad schematic from `circuit.py` — SKiDL schematic netlist already exists and compiles; schematic review should focus on symbol readability, labels, test points, footprints, and whether generic headers/switches should be source-locked
 4. Route 4-layer PCB — stackup: Signal / GND / Power / Signal; GND plane on layer 2 directly under buck switching node and ESP32-C6 module; CAN differential pair length-matched; no copper under ESP32-C6 antenna keepout zone
-5. Design review — 3-FET OR-ing (Q1 VBAT source→VBAT/drain→VPWR/gate→GATE; Q2 USB sink gate→VBUS_EN_SNK; Q3 USB OR-ing source→VPWR_USB/drain→VPWR/gate→STAT), LTC4414 Kelvin sense + hot-plug RC damper, SMBJ24A 24V standoff margin vs 17.6V LiHV, LMR16030 60V abs-max headroom + FB 100k/17.8k (Vref 0.75V) + R_T 49.9k (~500kHz) + 6.8µH (I_SAT≥5A) + 40V/3A catch diode + 0.1µF boot/10nF SS, TLV62569 FB divider (453k/100k) + 2.2µH inductor, battery ADC divider (47k/10k), MCP2562FD VIO=3.3V/VDD=5V, jumper CAN termination, RS485 biasing values, STUSB4500 I2C 0x28 + NVM (PDO2=9V, POWER_ONLY_ABOVE_5V=1), MCP2517FD VDFN footprint
+5. Design review — 3-FET OR-ing (Q1 drain→VBAT/source→VPWR/gate→GATE; Q2 source→VBUS/drain→VPWR_USB/gate→VBUS_EN_SNK; Q3 drain→VPWR_USB/source→VPWR/gate→STAT), 60V P-FETs with 18V gate-source zener clamps, 60V/2A PTC on XT-30 input, LTC4414 Kelvin sense + hot-plug RC damper, SMBJ20A 20V standoff / 32.4V battery clamp vs 17.6V LiHV and 40V/60V power-path ratings, SMBJ11A 11V standoff / 18.2V USB VBUS clamp vs 9V PD and 20V connector rating, LMR16030 60V abs-max headroom + FB 100k/17.8k (Vref 0.75V) + R_T 49.9k (~500kHz) + 6.8µH (I_SAT≥5A) + 40V/3A catch diode + 0.1µF boot/10nF SS, TLV62569 FB divider (453k/100k) + 2.2µH inductor, Qwiic PTC/ESD placement, battery ADC divider (47k/10k) on GPIO40_ADC0, MCP2562FD VIO=3.3V/VDD=5V, jumper CAN termination, RS485 biasing values, STUSB4500 I2C 0x28 + NVM (PDO2=9V, POWER_ONLY_ABOVE_5V=1), MCP2517FD VDFN footprint
 6. Order 5-board prototype batch from JLCPCB with PCBA — pre-purchase MCP2517FD (C191563) and STUSB4500QTR (C2678061) from LCSC and consign if stock is low at order time
-7. Bring-up sequence: power rails → MCU boot → CAN loopback → RS485 loopback → ESP32-C6 SPI comms → USB-UART bridge flash test → wireless → peripherals; configure OTP `ENABLE_BOOTSEL_LED` → GPIO25 once MCU boot is confirmed
+7. Bring-up sequence: power rails → RP2350 BOOTSEL by holding QSPI_CS BOOT button during reset → program STUSB4500 NVM over I2C (PDO2=9V, POWER_ONLY_ABOVE_5V=1) → MCU boot → CAN loopback → RS485 loopback → ESP32-C6 SPI comms → USB-UART bridge flash test → wireless → peripherals
