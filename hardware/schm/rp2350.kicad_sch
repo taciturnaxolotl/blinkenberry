@@ -4418,8 +4418,8 @@
 		)
 		(uuid "2650d180-7e68-59cc-99cd-ee8e2bddc957")
 	)
-	(hierarchical_label "GP29"
-		(shape bidirectional)
+	(hierarchical_label "RADIO_CLK"
+		(shape output)
 		(at 93.98 137.16 0)
 		(effects
 			(font
@@ -4440,8 +4440,8 @@
 		)
 		(uuid "3cdf3e48-272d-51e3-9c79-96519713ce28")
 	)
-	(hierarchical_label "GP22"
-		(shape bidirectional)
+	(hierarchical_label "IMU_INT1"
+		(shape input)
 		(at 93.98 116.84 0)
 		(effects
 			(font
@@ -4484,8 +4484,8 @@
 		)
 		(uuid "5c01994d-8337-5fa4-af41-70f3c94f366a")
 	)
-	(hierarchical_label "IMU_INT1"
-		(shape input)
+	(hierarchical_label "RADIO_DATA"
+		(shape bidirectional)
 		(at 93.98 121.92 0)
 		(effects
 			(font
@@ -4671,8 +4671,8 @@
 		)
 		(uuid "d46e1499-32b9-589c-84a0-b9a9c2407a77")
 	)
-	(hierarchical_label "IMU_INT2"
-		(shape input)
+	(hierarchical_label "RADIO_ON"
+		(shape output)
 		(at 93.98 119.38 0)
 		(effects
 			(font
@@ -4715,7 +4715,7 @@
 		)
 		(uuid "e72ece03-79b1-5ad2-a87f-dd02797181ce")
 	)
-	(hierarchical_label "LED_USER"
+	(hierarchical_label "RADIO_CS"
 		(shape output)
 		(at 93.98 124.46 0)
 		(effects
