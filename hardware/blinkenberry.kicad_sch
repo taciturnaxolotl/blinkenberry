@@ -3158,7 +3158,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C5875753"
+		(property "LCSC Part" "C913108"
 			(at 44.45 110.49 90)
 			(hide yes)
 			(show_name no)
@@ -4407,7 +4407,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C5875753"
+		(property "LCSC Part" "C913108"
 			(at 55.88 110.49 90)
 			(hide yes)
 			(show_name no)
@@ -4668,7 +4668,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C5875753"
+		(property "LCSC Part" "C913108"
 			(at 33.02 110.49 90)
 			(hide yes)
 			(show_name no)
@@ -4914,7 +4914,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C5875753"
+		(property "LCSC Part" "C913108"
 			(at 21.59 110.49 90)
 			(hide yes)
 			(show_name no)
