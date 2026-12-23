@@ -218,4 +218,15 @@
 		(layer "F.SilkS")
 		(uuid "bf85c345-8370-426a-bc06-e921ed627480")
 	)
+	(model "${KIPRJMOD}/libs/3DModels/IND-SMD_L4.5-W4.1_SRP4020TA.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
