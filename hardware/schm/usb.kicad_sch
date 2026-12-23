@@ -1759,12 +1759,6 @@
 		(uuid "98e95dc2-5677-5697-bc88-f1644d913fbf")
 	)
 	(junction
-		(at 87.63 25.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ac1137c3-dd52-5065-b629-4ef04c96ca4d")
-	)
-	(junction
 		(at 50.8 44.45)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2002,16 +1996,6 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 34.29) (xy 87.63 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dcdcfddb-ba81-5301-9af4-8c1d30bd27fb")
-	)
-	(wire
-		(pts
 			(xy 50.8 39.37) (xy 58.42 39.37)
 		)
 		(stroke
@@ -2049,16 +2033,6 @@
 			(type default)
 		)
 		(uuid "fa2f0137-eceb-53a4-9c69-45a62f003710")
-	)
-	(wire
-		(pts
-			(xy 87.63 25.4) (xy 87.63 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fa365743-987d-5269-8389-b6252905a86f")
 	)
 	(label "CC2"
 		(at 96.52 60.96 0)
@@ -2285,7 +2259,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C25905"
 			(at 96.52 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -2502,7 +2476,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "1uF 25V"
 			(at 75.692 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2546,7 +2520,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C52923"
 			(at 73.66 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -2804,98 +2778,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Zener")
-		(at 87.63 30.48 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8c3f9b0d-dd73-5c32-98c7-5a663b67c238")
-		(property "Reference" "D2"
-			(at 89.916 29.21 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SMBJ6.0A"
-			(at 89.916 31.75 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMB"
-			(at 87.63 30.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 87.63 30.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 87.63 30.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C113976"
-			(at 87.63 30.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8b92f851-8945-552e-b695-8f9e3d9f8b3e")
-		)
-		(pin "2"
-			(uuid "e81a2528-d9d9-5d4c-bf0d-fe1a3c51c3ef")
-		)
-		(instances
-			(project "blinkenberry"
-				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c/00eebbf1-89cb-55db-ad76-3748520e95a1"
-					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_Small")
 		(at 78.74 64.77 0)
 		(unit 1)
@@ -2961,7 +2843,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C25905"
 			(at 78.74 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -3051,7 +2933,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C3025063"
 			(at 33.02 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -3194,83 +3076,6 @@
 			(project "blinkenberry"
 				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c/00eebbf1-89cb-55db-ad76-3748520e95a1"
 					(reference "#PWR13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 87.63 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d8111698-54a6-51e3-be14-5d9b936d3419")
-		(property "Reference" "#PWR15"
-			(at 87.63 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 87.63 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 87.63 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 87.63 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2672acba-2e0f-5409-a0ec-3c05f8bf611b")
-		)
-		(instances
-			(project "blinkenberry"
-				(path "/5f514f61-076b-4b88-8d7b-ee06c9498b0c/00eebbf1-89cb-55db-ad76-3748520e95a1"
-					(reference "#PWR15")
 					(unit 1)
 				)
 			)

@@ -61,7 +61,7 @@
 			)
 		)
 	)
-	(property "Part Name" "LSM6DSV320XTR"
+	(property "Part Name" "LSM6DSV32XTR"
 		(at 0 9.01 0)
 		(layer "F.Fab")
 		(hide yes)

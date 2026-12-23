@@ -2799,6 +2799,17 @@
 		)
 		(uuid "5a25cfe9-99d9-53ef-8418-69f7e845b472")
 	)
+	(text "C17 at VREG_VIN, C18 to C25 at the 3V3 supply pins, C11 to C13 at DVDD.\nL2 is polarised: follow the dot."
+		(exclude_from_sim no)
+		(at 132.08 20.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "94175773-cc84-5987-8c20-8742a74c5b84")
+	)
 	(text "Core regulator & decoupling"
 		(exclude_from_sim no)
 		(at 270.256 67.31 0)
@@ -4867,7 +4878,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C231329"
 			(at 198.12 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4959,7 +4970,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 232.41 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5051,7 +5062,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 168.91 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -5141,7 +5152,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C231329"
 			(at 172.72 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -5385,7 +5396,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C3008986"
+		(property "LCSC Part" "C25105"
 			(at 256.54 90.17 90)
 			(hide yes)
 			(show_name no)
@@ -5706,7 +5717,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C3008986"
+		(property "LCSC Part" "C25105"
 			(at 143.51 52.07 90)
 			(hide yes)
 			(show_name no)
@@ -5875,7 +5886,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 223.52 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5967,7 +5978,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 189.23 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -6059,7 +6070,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 175.26 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6459,7 +6470,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C23733"
 			(at 157.48 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -6705,7 +6716,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 157.48 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -6910,7 +6921,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 223.52 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7000,7 +7011,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C25100"
 			(at 228.6 134.62 90)
 			(hide yes)
 			(show_name no)
@@ -7092,7 +7103,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 161.29 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7338,7 +7349,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C23733"
 			(at 228.6 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -7507,7 +7518,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 196.85 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7599,7 +7610,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 179.07 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -7997,7 +8008,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C42411119"
 			(at 147.32 27.94 90)
 			(hide yes)
 			(show_name no)
@@ -8087,7 +8098,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C3008986"
+		(property "LCSC Part" "C25105"
 			(at 222.25 27.94 90)
 			(hide yes)
 			(show_name no)
@@ -8179,7 +8190,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 214.63 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8315,7 +8326,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias"
+		(property "Footprint" "Library:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias"
 			(at 68.58 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -8348,7 +8359,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C42411118"
 			(at 68.58 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -8694,7 +8705,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C23733"
 			(at 149.86 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -9092,7 +9103,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C11702"
 			(at 185.42 82.55 90)
 			(hide yes)
 			(show_name no)
@@ -9415,7 +9426,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C844715"
+		(property "LCSC Part" "C25744"
 			(at 147.32 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -9705,7 +9716,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_2.0x1.6mm"
+		(property "Footprint" "Library:Oscillator_SMD_SiT_PQFN-4Pin_2.0x1.6mm"
 			(at 243.84 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9913,7 +9924,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 205.74 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -10159,7 +10170,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 259.08 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -10251,7 +10262,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 241.3 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -10420,7 +10431,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C169834"
+		(property "LCSC Part" "C307331"
 			(at 250.19 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -10510,7 +10521,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C25100"
 			(at 228.6 125.73 90)
 			(hide yes)
 			(show_name no)
@@ -10602,7 +10613,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C23733"
 			(at 185.42 55.88 0)
 			(hide yes)
 			(show_name no)
