@@ -2516,7 +2516,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C15195"
 			(at 31.75 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3944,7 +3944,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C11463"
 			(at 86.36 73.66 0)
 			(hide yes)
 			(show_name no)

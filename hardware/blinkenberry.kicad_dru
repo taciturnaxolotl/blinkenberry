@@ -9,3 +9,9 @@
 (rule "Pads of neighbouring parts"
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference != B.Reference")
   (constraint clearance (min 0.19mm)))
+
+# The core regulator's switch node runs between its capacitor pads, as in Raspberry Pi's
+# "Hardware design with RP2350". 0.12 mm is still above the board house's 0.09 mm.
+(rule "Core regulator switch node"
+  (condition "A.NetName == '/RP2350A/VREG_LX'")
+  (constraint clearance (min 0.12mm)))
