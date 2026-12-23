@@ -1702,7 +1702,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:RM2"
 			(at 78.74 45.72 0)
 			(hide yes)
 			(show_name no)

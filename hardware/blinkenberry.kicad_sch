@@ -1348,7 +1348,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 58.42) (xy 204.47 58.42)
+			(xy 195.58 58.42) (xy 196.85 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1948,7 +1948,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 66.04) (xy 154.94 66.04)
+			(xy 146.05 66.04) (xy 154.94 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2186,7 +2186,7 @@
 		)
 		(uuid "003618c9-24ae-53fb-bf7a-529da61dea70")
 	)
-	(label "GP12"
+	(label "GP21"
 		(at 153.67 55.88 180)
 		(effects
 			(font
@@ -2196,7 +2196,7 @@
 		)
 		(uuid "004e2a1a-7f70-5577-a484-c5e04e6a7647")
 	)
-	(label "GP26"
+	(label "GP2"
 		(at 196.85 45.72 0)
 		(effects
 			(font
@@ -2236,7 +2236,7 @@
 		)
 		(uuid "09469979-633c-5f17-a34f-08d0ff85acc9")
 	)
-	(label "GP0"
+	(label "SWCLK"
 		(at 153.67 35.56 180)
 		(effects
 			(font
@@ -2256,7 +2256,7 @@
 		)
 		(uuid "0d37e9fa-3fc0-5281-a8a3-0fe61429cb2f")
 	)
-	(label "GP17"
+	(label "BOOT"
 		(at 153.67 68.58 180)
 		(effects
 			(font
@@ -2316,7 +2316,7 @@
 		)
 		(uuid "1923b2a8-8a6e-5b00-932e-dea60acb5e37")
 	)
-	(label "GP13"
+	(label "GP26"
 		(at 153.67 58.42 180)
 		(effects
 			(font
@@ -2326,7 +2326,7 @@
 		)
 		(uuid "1a510142-6bf0-5e02-b1ed-99722f208053")
 	)
-	(label "RUN"
+	(label "GP14"
 		(at 196.85 66.04 0)
 		(effects
 			(font
@@ -2356,7 +2356,7 @@
 		)
 		(uuid "21dde8f6-abbc-5138-b554-bf9118f8a847")
 	)
-	(label "GP20"
+	(label "GP4"
 		(at 196.85 50.8 0)
 		(effects
 			(font
@@ -2386,7 +2386,7 @@
 		)
 		(uuid "2de7c518-b6ce-55f5-8099-5fc836dc22e0")
 	)
-	(label "GP14"
+	(label "GP27"
 		(at 153.67 60.96 180)
 		(effects
 			(font
@@ -2396,7 +2396,7 @@
 		)
 		(uuid "2e31a216-6067-52c5-851f-4fafe086fb86")
 	)
-	(label "GP27"
+	(label "GP1"
 		(at 196.85 43.18 0)
 		(effects
 			(font
@@ -2406,7 +2406,7 @@
 		)
 		(uuid "2f61ee13-fbdc-579a-9a88-730ea20694a3")
 	)
-	(label "GP1"
+	(label "SWDIO"
 		(at 153.67 38.1 180)
 		(effects
 			(font
@@ -2456,7 +2456,7 @@
 		)
 		(uuid "393e92b7-d580-5999-87cc-69281fa365a0")
 	)
-	(label "GP4"
+	(label "GP17"
 		(at 153.67 45.72 180)
 		(effects
 			(font
@@ -2476,7 +2476,7 @@
 		)
 		(uuid "41eae52e-d163-52a0-a8ef-5cc6fff4159e")
 	)
-	(label "GP3"
+	(label "GP16"
 		(at 153.67 43.18 180)
 		(effects
 			(font
@@ -2536,7 +2536,7 @@
 		)
 		(uuid "4f4db3e7-2b0f-5d84-9bcc-d929f26294d1")
 	)
-	(label "GP6"
+	(label "GP19"
 		(at 153.67 50.8 180)
 		(effects
 			(font
@@ -2556,7 +2556,7 @@
 		)
 		(uuid "5361615e-0f29-5ef5-b289-fa1aaf958a27")
 	)
-	(label "BOOT"
+	(label "GP15"
 		(at 196.85 68.58 0)
 		(effects
 			(font
@@ -2576,7 +2576,7 @@
 		)
 		(uuid "58e8fde1-cadc-5afe-bbd1-c48d9066791c")
 	)
-	(label "SWCLK"
+	(label "GP13"
 		(at 196.85 63.5 0)
 		(effects
 			(font
@@ -2596,7 +2596,7 @@
 		)
 		(uuid "5fe01f5d-8a5c-5eba-9c9f-8fc9a67fdd88")
 	)
-	(label "GP28"
+	(label "GP0"
 		(at 196.85 40.64 0)
 		(effects
 			(font
@@ -2636,7 +2636,7 @@
 		)
 		(uuid "69f393de-6ae0-5896-9f4e-703e58c39977")
 	)
-	(label "SWDIO"
+	(label "GP12"
 		(at 196.85 60.96 0)
 		(effects
 			(font
@@ -2646,7 +2646,7 @@
 		)
 		(uuid "6b23dbd5-eb08-5e2a-afc3-08094678071b")
 	)
-	(label "GP2"
+	(label "RUN"
 		(at 153.67 40.64 180)
 		(effects
 			(font
@@ -2686,7 +2686,7 @@
 		)
 		(uuid "8a012a49-a698-5bab-a0e1-975db3b1ccb9")
 	)
-	(label "GP5"
+	(label "GP18"
 		(at 153.67 48.26 180)
 		(effects
 			(font
@@ -2696,17 +2696,17 @@
 		)
 		(uuid "8b950ac3-5a82-5174-9490-e0809ade99c0")
 	)
-	(label "GP16"
-		(at 153.67 66.04 180)
+	(label "GP7"
+		(at 196.85 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "934ae66d-9d15-52df-9b19-5fdfc4d41054")
 	)
-	(label "GP19"
+	(label "GP5"
 		(at 196.85 53.34 0)
 		(effects
 			(font
@@ -2726,7 +2726,7 @@
 		)
 		(uuid "9d5b6b32-e484-59af-ae8b-a98fec160380")
 	)
-	(label "GP7"
+	(label "GP20"
 		(at 153.67 53.34 180)
 		(effects
 			(font
@@ -2796,7 +2796,7 @@
 		)
 		(uuid "c8c770bc-4cf4-5362-836d-eb9da529d994")
 	)
-	(label "GP21"
+	(label "GP3"
 		(at 196.85 48.26 0)
 		(effects
 			(font
@@ -2846,7 +2846,7 @@
 		)
 		(uuid "e428f2bd-97e7-5b01-9618-efe5e3b8b54b")
 	)
-	(label "GP18"
+	(label "GP6"
 		(at 196.85 55.88 0)
 		(effects
 			(font
@@ -2866,7 +2866,7 @@
 		)
 		(uuid "f0c1b2e0-6759-534c-b140-1b8bbc9a80eb")
 	)
-	(label "GP15"
+	(label "GP28"
 		(at 153.67 63.5 180)
 		(effects
 			(font
@@ -3024,7 +3024,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:EdgePads_Left_16"
 			(at 160.02 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3234,7 +3234,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:EdgePads_Right_16"
 			(at 190.5 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3902,7 +3902,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 204.47 58.42 90)
+		(at 146.05 66.04 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3912,7 +3912,7 @@
 		(dnp no)
 		(uuid "f4ea4b3b-ab11-51a2-b8d9-084521f4ba9f")
 		(property "Reference" "#PWR72"
-			(at 204.47 54.61 90)
+			(at 146.05 62.23 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3923,7 +3923,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 209.55 58.42 90)
+			(at 140.97 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3933,7 +3933,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 204.47 58.42 90)
+			(at 146.05 66.04 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3944,7 +3944,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 204.47 58.42 90)
+			(at 146.05 66.04 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3955,7 +3955,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 204.47 58.42 90)
+			(at 146.05 66.04 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -8315,7 +8315,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias"
+		(property "Footprint" "Library:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias"
 			(at 68.58 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -9705,7 +9705,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_2.0x1.6mm"
+		(property "Footprint" "Library:Oscillator_SMD_SiT_PQFN-4Pin_2.0x1.6mm"
 			(at 243.84 90.17 0)
 			(hide yes)
 			(show_name no)
