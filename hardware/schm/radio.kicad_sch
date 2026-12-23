@@ -2297,7 +2297,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C25117"
 			(at 55.88 55.88 90)
 			(hide yes)
 			(show_name no)

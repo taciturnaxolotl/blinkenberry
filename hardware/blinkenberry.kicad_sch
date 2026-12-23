@@ -3399,7 +3399,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C25867"
 			(at 30.48 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -3797,7 +3797,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C5875753"
 			(at 40.64 113.03 0)
 			(hide yes)
 			(show_name no)
