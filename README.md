@@ -1,6 +1,6 @@
 # blinkenberry
 
-rp2350 based devboard with an esp32-c6 sidecar and blinkenlights
+rp2350 based castellated module with an imu, bluetooth, usb-c, and blinkenlights
 
 The canonical repo for this is hosted on tangled over at [`tangled.org/dunkirk.sh/blinkenberry`](https://tangled.org/dunkirk.sh/blinkenberry)
 
