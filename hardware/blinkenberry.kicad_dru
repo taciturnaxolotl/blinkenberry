@@ -1,0 +1,11 @@
+(version 1)
+
+# Dense on purpose: neighbouring parts may share the 0.25 mm courtyard margin that KiCad's
+# footprints carry, as long as the pads and bodies themselves stay 0.2 mm apart.
+(rule "Shared courtyard margins"
+  (condition "A.Type == 'Footprint' && B.Type == 'Footprint'")
+  (constraint courtyard_clearance (min -0.6mm)))
+
+(rule "Pads of neighbouring parts"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference != B.Reference")
+  (constraint clearance (min 0.19mm)))
