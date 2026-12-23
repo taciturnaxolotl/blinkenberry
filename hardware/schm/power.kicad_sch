@@ -1262,6 +1262,17 @@
 		)
 		(uuid "a5400e73-1c4f-5c7f-9b18-7da8b633fbc7")
 	)
+	(text "5V pad: 5.5V maximum. U1 is damaged above 6V."
+		(exclude_from_sim no)
+		(at 17.78 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea75f638-6b8c-51ba-8e73-29ae8bd2742b")
+	)
 	(junction
 		(at 68.58 27.94)
 		(diameter 0)

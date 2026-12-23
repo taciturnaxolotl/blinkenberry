@@ -2799,6 +2799,17 @@
 		)
 		(uuid "5a25cfe9-99d9-53ef-8418-69f7e845b472")
 	)
+	(text "C17 at VREG_VIN, C18 to C25 at the 3V3 supply pins, C11 to C13 at DVDD.\nL2 is polarised: follow the dot."
+		(exclude_from_sim no)
+		(at 132.08 20.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "94175773-cc84-5987-8c20-8742a74c5b84")
+	)
 	(text "Core regulator & decoupling"
 		(exclude_from_sim no)
 		(at 270.256 67.31 0)

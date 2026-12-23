@@ -1107,20 +1107,12 @@
 		(uuid "f79447fb-0b83-5bf2-8260-861256e2edda")
 	)
 	(no_connect
-		(at 91.44 35.56)
-		(uuid "10ca18bd-b834-5dd0-8872-95ba8d6d7677")
-	)
-	(no_connect
 		(at 91.44 45.72)
 		(uuid "712b1af2-cac9-54af-b578-6c5cd3185070")
 	)
 	(no_connect
 		(at 91.44 40.64)
 		(uuid "75642b7c-1252-5f52-b8d6-3a9169080638")
-	)
-	(no_connect
-		(at 91.44 33.02)
-		(uuid "78c7f767-881d-5d8e-8244-b5dc899a5bfa")
 	)
 	(no_connect
 		(at 91.44 43.18)
@@ -1305,6 +1297,16 @@
 			(type default)
 		)
 		(uuid "80606602-3f14-5cfb-a3c3-d16f89edbcb2")
+	)
+	(wire
+		(pts
+			(xy 91.44 33.02) (xy 96.52 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "871d46e8-5ab9-5f85-b381-7a6589edf0cf")
 	)
 	(wire
 		(pts
@@ -1518,6 +1520,16 @@
 	)
 	(wire
 		(pts
+			(xy 91.44 35.56) (xy 96.52 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e907fce4-3b14-56df-8983-e34f3c654b8c")
+	)
+	(wire
+		(pts
 			(xy 80.01 73.66) (xy 80.01 74.93)
 		)
 		(stroke
@@ -1570,6 +1582,17 @@
 		)
 		(uuid "75322180-9dc9-526e-8acc-b721e9345b3e")
 	)
+	(hierarchical_label "LED_1"
+		(shape output)
+		(at 96.52 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7db52d91-d3fd-540b-8f6b-325e1015348f")
+	)
 	(hierarchical_label "RADIO_CLK"
 		(shape input)
 		(at 58.42 43.18 180)
@@ -1580,6 +1603,17 @@
 			(justify right)
 		)
 		(uuid "8871a79d-28b1-5ac8-809f-a64cc9cdf73a")
+	)
+	(hierarchical_label "LED_2"
+		(shape output)
+		(at 96.52 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a506b403-8557-50a4-ad44-8d0df207d174")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
