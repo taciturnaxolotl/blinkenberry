@@ -5396,7 +5396,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C3008986"
+		(property "LCSC Part" "C25105"
 			(at 256.54 90.17 90)
 			(hide yes)
 			(show_name no)
@@ -5717,7 +5717,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C3008986"
+		(property "LCSC Part" "C25105"
 			(at 143.51 52.07 90)
 			(hide yes)
 			(show_name no)
@@ -8098,7 +8098,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C3008986"
+		(property "LCSC Part" "C25105"
 			(at 222.25 27.94 90)
 			(hide yes)
 			(show_name no)

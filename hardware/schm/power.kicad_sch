@@ -3852,7 +3852,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C45783"
+		(property "LCSC Part" "C602037"
 			(at 110.49 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4113,7 +4113,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C45783"
+		(property "LCSC Part" "C602037"
 			(at 99.06 74.93 0)
 			(hide yes)
 			(show_name no)
